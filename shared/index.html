@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallup Managemnt</title>
+  
+  <!-- FOUC 방지 인라인 스타일 -->
+  <style>
+    html { visibility: hidden; opacity: 0; }
+    html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+  </style>
+
+  <!-- FOUC 방지 스크립트 -->
+  <script src="../js/fouc-prevention.js"></script>
+
+  <!-- Theme Loader - 동적 CSS 로딩 -->
+  <script src="../js/theme-loader.js"></script>
+  
+  <style>
+    html, body { height: 90%; margin: 0; display: flex; align-items: center; justify-content: center; }
+    section h2 { display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <section>
+    <p>세션이 종료되었습니다.</p>
+    <p>전달드린 URL로 다시 접속하시거나 아래의 절차로 이동가능합니다.</p>
+    <p>기업명을 선택 후 admin 혹은 user 를 클릭하여 이동합니다.</p>
+    <select id="selectCorpCode"></select>
+    <h2><a href="#" id="goUser">User</a></h2>
+    <h2><a href="#" id="goAdmin">Admin</a></h2>
+  </section>
+</body>
+<script src="../js/index.js"></script>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+<!-- Required meta tags -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<title>한국 갤럽 발송 관리자 페이지</title>
+
+<!-- FOUC 방지 인라인 스타일 -->
+<style>
+html { visibility: hidden; opacity: 0; }
+html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+</style>
+
+<!-- FOUC 방지 스크립트 -->
+<script src="../js/fouc-prevention.js"></script>
+
+<!-- Theme Loader - 동적 CSS 로딩 -->
+<script src="../js/theme-loader.js"></script>
+</head>
+<body data-page="sending-management">
+    <!-- 로고 -->
+    <div class="br-logo"><a href="javascript:void(0)">한국 <i>갤럽</i> 발송 관리자</a></div>
+
+    <!-- 네비 -->
+    <div id="brSideleft" class="br-sideleft sideleft-scrollbar"></div>
+
+    <!-- 헤더 -->
+    <div id="brHeader" class="br-header"></div>
+
+    <!-- 메인 -->
+    <div class="br-mainpanel">
+
+        <div class="br-pageheader">
+          <nav class="breadcrumb pd-0 mg-0 tx-12">
+            <a class="breadcrumb-item" href="./board.html">발송관리</a>
+            <!--  
+            <a class="breadcrumb-item" href="#">Tables</a>
+            <span class="breadcrumb-item active">Basic Table</span>
+             -->
+          </nav>
+        </div>
+        <div class="br-pagetitle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#0866C6" stroke-width="1" ><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <div>
+              <h4>발송관리</h4>
+              <p class="mg-b-0">모든 프로젝트 조회, 각 프로젝트의 상품 등록과 신규 프로젝트를 등록할 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="br-pagebody">
+            <div class="br-section-wrapper">
+
+                <div id="searchWrap" style="overflow-x: auto;">
+                    <div></div>
+                    <div class="dataTables_filter pd-0">
+                        <span class="mg-r-5-force">생성일자</span>
+                        <label><input id="searchDateA" type="date"></label>
+                        <span class="mg-x-2-force">~</span>
+                        <label class="mg-r-20-force mg-l-0-force"><input id="searchDateB" type="date"></label>
+                        <span class="mg-r-5-force">프로젝트명</span>
+                        <input type="text" style="display:none;" aria-hidden="true" />
+                        <input type="password" style="display:none;" aria-hidden="true" />
+                        <label><input type="search" id="searchTxt"></label>
+                        <a id="searchBtn" href="javascript:void(0)" class="btn btn-primary">검색</a>
+                    </div>
+                    <button id="addNewPrj" onclick="authNewPrj()" class="btn btn-light bd-1 bd-gray-400">
+                        <svg class="mg-r-2" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                        <span>신규등록</span>
+                    </button>
+                </div>
+
+                <div id="cntWrap" class="tx-gray-600">
+
+                    <div class="ttl-send-amount">
+                        <h6>총 발송 금액 : </h6>
+                        <h5 class="tx-inverse">
+                            <span>&nbsp; &#8361;</span>
+                            <span id="amountCntTtl">12,850,000</span>
+                        </h5>
+                    </div>
+                    <div class="ttl-send-balance mg-l-20">
+                        <h6>총 발송 잔액 : </h6>
+                        <h5 class="tx-inverse">
+                            <span>&nbsp; &#8361;</span>
+                            <span id="balanceCntTtl">7,150,000</span>
+                        </h5>
+                    </div>
+                    
+                </div>
+
+                <div class="bd bd-gray-300 rounded table-responsive">
+                    <table id="projTbl" class="table mg-b-0">
+                        <thead>
+                            <tr>
+                                <th>순번</th>
+                                <th>생성일자</th>
+                                <th>프로젝트명</th>
+                                <th>배정금액</th>
+                                <th>배정수량</th>
+                                <th>발송금액</th>
+                                <th>잔액</th>
+                                <th>조사원수</th>
+                                <th class="tx-center">상품등록</th>
+                                <th class="tx-center">조사원등록</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>5</td>
+                                <td>2024-11-20</td>
+                                <td><a href="javascript:void(0)" data-id="prj-ttl">2024 사내 감사의 날 상품권 발송</a></td>
+                                <td>5,000,000</td>
+                                <td>150</td>
+                                <td>5,000,000</td>
+                                <td>0</td>
+                                <td>10</td>
+                                <td>
+                                    <a href="javascript:void(0)" class="register-btn" data-id="reg_goods">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-r-2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                        <span>등록</span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="javascript:void(0)" class="register-btn" data-id="reg_acc">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-r-2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                                        <span>등록</span>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>2024-11-19</td>
+                                <td><a href="javascript:void(0)" data-id="prj-ttl">직원 복지 프로그램 상품권 지급</a></td>
+                                <td>3,200,000</td>
+                                <td>120</td>
+                                <td>3,200,000</td>
+                                <td>0</td>
+                                <td>5</td>
+                                <td>
+                                    <a href="javascript:void(0)" class="register-btn" data-id="reg_goods">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-r-2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                        <span>등록</span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="javascript:void(0)" class="register-btn" data-id="reg_acc">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-r-2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                                        <span>등록</span>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>2024-11-18</td>
+                                <td><a href="javascript:void(0)" data-id="prj-ttl">연말 인센티브 상품권 발송</a></td>
+                                <td>1,500,000</td>
+                                <td>200</td>
+                                <td>1,500,000</td>
+                                <td>0</td>
+                                <td>5</td>
+                                <td>
+                                    <a href="javascript:void(0)" class="register-btn" data-id="reg_goods">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-r-2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                        <span>등록</span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="javascript:void(0)" class="register-btn" data-id="reg_acc">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-r-2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                                        <span>등록</span>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>2024-11-15</td>
+                                <td><a href="javascript:void(0)" data-id="prj-ttl">2024 상반기 조사원 보상 행사</a></td>
+                                <td>2,750,000</td>
+                                <td>50</td>
+                                <td>2,750,000</td>
+                                <td>0</td>
+                                <td>10</td>
+                                <td>
+                                    <a href="javascript:void(0)" class="register-btn" data-id="reg_goods">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-r-2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                        <span>등록</span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="javascript:void(0)" class="register-btn" data-id="reg_acc">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-r-2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                                        <span>등록</span>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>2024-11-14</td>
+                                <td><a href="javascript:void(0)" data-id="prj-ttl">임직원 참여 이벤트 상품권 배정</a></td>
+                                <td>480,000</td>
+                                <td>80</td>
+                                <td>400,000</td>
+                                <td>0</td>
+                                <td>5</td>
+                                <td>
+                                    <a href="javascript:void(0)" class="register-btn" data-id="reg_goods">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-r-2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                        <span>등록</span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="javascript:void(0)" class="register-btn" data-id="reg_acc">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-r-2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                                        <span>등록</span>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- pagination : 프로젝트 데이터 5줄 초과할때 -->
+                <div class="ht-80 d-flex align-items-center justify-content-center mg-t-20" style="overflow-x: auto;">
+                    <ul id="pagination" class="pagination pagination-circle mg-b-0">
+                        <!-- 페이지 동적 할당 -->
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 푸터 -->
+        <footer class="br-footer"></footer>
+
+        <div id="modaldemo3" class="modal fade">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content bd-0 tx-14">
+                <div class="modal-header pd-y-20 pd-x-25">
+                    <h6 class="tx-14 mg-b-0 tx-uppercase tx-inverse tx-bold">환영합니다</h6>
+                </div>
+                <div class="modal-body pd-25">
+                    <h4 class="lh-3 mg-b-20">초기 비밀번호를 설정해주세요.</h4>
+                    <div class="form-group">
+                    <div class="row row-xs">
+                        <div class="col-12 mg-t-0"><input type="password" placeholder="비밀번호는 8자 이상, 영문과 숫자를 포함해야 합니다." class="form-control"></div>
+                        <div class="col-12 mg-t-10"><input type="password" placeholder="패스워드를 다시한번 입력해주세요" class="form-control" onkeyup="handleKeyUp(event)"></div>
+                    </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary tx-14 tx-uppercase pd-y-12 pd-x-25 mg-r-10" onclick="skipPasswordChange()">건너뛰기</button>
+                    <button id="submitBtn" type="button" class="btn btn-primary tx-14 tx-uppercase pd-y-12 pd-x-25" onclick="passValid()">확인</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="../lib/jquery.min.js"></script>
+    <script src="../lib/bootstrap.bundle.min.js"></script>
+    <script src="../js/compHtml.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/sessionConflict.js"></script>
+    <script src="../js/boardAdmin.js"></script>
+    <script src="../js/pass.js"></script>
+</body>
+</html>

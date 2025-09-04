@@ -1,0 +1,360 @@
+/* 
+ * Base Theme - 모든 회사의 기본 테마
+ * 다른 회사들은 이 테마를 기반으로 커스터마이징합니다.
+ */
+
+/* 기존 CSS 파일들 Import */
+@import url('./gallup.css');
+@import url('./gallup.oreo.css'); 
+@import url('./ionicons.min.css');
+@import url('./responsibeAdmin.css');
+@import url('./responsibeUser.css');
+
+/* Base 테마 CSS 변수 정의 */
+:root {
+    /* 기본 색상 팔레트 */
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --info-color: #17a2b8;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    
+    /* 브랜드 색상 (회사별로 오버라이드 가능) */
+    --brand-primary: #007bff;
+    --brand-secondary: #6f42c1;
+    --brand-accent: #fd7e14;
+    
+    /* 배경 색상 */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-dark: #343a40;
+    
+    /* 텍스트 색상 */
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --text-light: #ffffff;
+    
+    /* 테두리 색상 */
+    --border-color: #dee2e6;
+    --border-light: #e9ecef;
+    
+    /* 그림자 */
+    --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+}
+
+/* 기본 레이아웃 스타일 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+}
+
+/* 회사 로고 기본 스타일 */
+.company-logo {
+    max-height: 60px;
+    width: auto;
+    transition: all 0.3s ease;
+}
+
+.company-logo:hover {
+    transform: scale(1.05);
+}
+
+/* 로그인 페이지 기본 스타일 */
+.login-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    background: var(--bg-primary);
+    border-radius: 15px;
+    box-shadow: var(--shadow-lg);
+    padding: 2rem;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* 버튼 스타일 */
+.btn-primary {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    border-radius: 25px;
+    padding: 0.75rem 2rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-secondary);
+    border-color: var(--brand-secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+/* 폼 요소 스타일 */
+.form-control {
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-light);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+/* 네비게이션 바 스타일 */
+.navbar {
+    box-shadow: var(--shadow-sm);
+    background-color: var(--bg-primary) !important;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: var(--brand-primary) !important;
+    transition: color 0.3s ease;
+}
+
+.navbar-brand:hover {
+    color: var(--brand-secondary) !important;
+}
+
+/* 사이드바 스타일 (관리자 페이지용) */
+.sidebar {
+    background-color: var(--bg-dark);
+    min-height: 100vh;
+    box-shadow: var(--shadow);
+}
+
+.sidebar .nav-link {
+    color: var(--text-light);
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    margin: 0.25rem 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar .nav-link:hover {
+    background-color: var(--brand-primary);
+    transform: translateX(5px);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--brand-primary);
+    font-weight: 600;
+}
+
+/* 테이블 스타일 */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > td {
+    background-color: var(--bg-secondary);
+}
+
+.table th {
+    background-color: var(--brand-primary);
+    color: var(--text-light);
+    font-weight: 600;
+    border: none;
+    padding: 1rem;
+}
+
+.table td {
+    padding: 1rem;
+    vertical-align: middle;
+    border: none;
+    border-bottom: 1px solid var(--border-light);
+}
+
+/* 카드 스타일 */
+.card {
+    border-radius: 15px;
+    box-shadow: var(--shadow-sm);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    background-color: var(--brand-primary);
+    color: var(--text-light);
+    border-radius: 15px 15px 0 0 !important;
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+}
+
+/* 모달 스타일 */
+.modal-content {
+    border-radius: 15px;
+    border: none;
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+    background-color: var(--brand-primary);
+    color: var(--text-light);
+    border-radius: 15px 15px 0 0;
+    border-bottom: none;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+/* 알림/경고 스타일 */
+.alert {
+    border-radius: 10px;
+    border: none;
+    padding: 1rem 1.5rem;
+    font-weight: 500;
+}
+
+.alert-primary {
+    background-color: rgba(0, 123, 255, 0.1);
+    color: var(--brand-primary);
+    border-left: 4px solid var(--brand-primary);
+}
+
+/* 페이지네이션 스타일 */
+.pagination .page-link {
+    border-radius: 10px;
+    margin: 0 0.25rem;
+    border: none;
+    color: var(--brand-primary);
+    font-weight: 500;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--brand-primary);
+    color: var(--text-light);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 로딩 스피너 */
+.spinner-border-primary {
+    color: var(--brand-primary);
+}
+
+/* 유틸리티 클래스 */
+.text-brand-primary {
+    color: var(--brand-primary) !important;
+}
+
+.bg-brand-primary {
+    background-color: var(--brand-primary) !important;
+}
+
+.border-brand-primary {
+    border-color: var(--brand-primary) !important;
+}
+
+/* 애니메이션 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .company-logo {
+        max-height: 40px;
+    }
+    
+    .login-card {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -250px;
+        width: 250px;
+        transition: left 0.3s ease;
+        z-index: 1050;
+    }
+    
+    .sidebar.show {
+        left: 0;
+    }
+}
+
+/* 다크 모드 지원 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-primary: #1a1a1a;
+        --bg-secondary: #2d2d2d;
+        --text-primary: #ffffff;
+        --text-secondary: #cccccc;
+        --border-color: #404040;
+        --border-light: #555555;
+    }
+    
+    .card, .modal-content, .login-card {
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+    }
+}
+
+/* 접근성 향상 */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* 포커스 표시 개선 */
+*:focus {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+}

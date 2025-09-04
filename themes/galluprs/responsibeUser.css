@@ -1,0 +1,215 @@
+/* just user board */
+body {
+  font-family: "Pretendard", sans-serif !important;
+}
+
+.header-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-wrap .br-logo, .header-wrap .br-header {
+  position: unset;
+  width: 100%;
+}
+.header-wrap .br-logo {
+  background-color: transparent !important;
+  border-right: unset;
+}
+.header-wrap .br-logo > a i {
+  color: #009ff4;
+  font-weight: unset;
+}
+@media (max-width: 991px) {
+  .header-wrap .br-logo {
+    left: 0 !important;
+    font-size: 1.25rem;
+  }
+}
+.header-wrap .br-header {
+  justify-content: end !important;
+  background-color: transparent !important;
+  box-shadow: unset !important;
+}
+.header-wrap .br-header::before {
+  background-color: transparent !important;
+}
+.header-wrap .br-header .logged-name {
+  font-size: 1rem;
+}
+
+.br-mainpanel {
+  height: 100vh;
+  margin: 2.4rem 0 0;
+}
+.br-mainpanel .br-pagebody {
+  padding: 0 1rem;
+}
+.br-mainpanel .br-pagebody .br-section-wrapper {
+  padding: 1rem;
+}
+.br-mainpanel .br-pagebody .br-section-wrapper table#goodsTbl {
+  text-align: center;
+  min-width: 900px;
+}
+.br-mainpanel .br-pagebody .br-section-wrapper table#goodsTbl thead > tr > th {
+  color: #868ba1;
+}
+.br-mainpanel .br-pagebody .br-section-wrapper table#goodsTbl tbody > tr > td {
+  color: #343a40;
+}
+.br-mainpanel .br-pagebody .br-section-wrapper table#goodsTbl tbody tr {
+  cursor: pointer;
+}
+.br-mainpanel .br-pagebody .br-section-wrapper table#goodsTbl tbody tr:hover {
+  background-color: rgba(219, 233, 242, 0.25);
+}
+.br-mainpanel .br-pagebody .br-section-wrapper table#goodsTbl td.project-manager-mame {
+  width: 20%;
+}
+.br-mainpanel .br-pagebody .br-section-wrapper table#goodsTbl td.project-name {
+  width: 10%;
+  font-weight: bold;
+  text-decoration: underline;
+  color: #009ff4;
+}
+.br-mainpanel .br-pagebody .br-section-wrapper .pagination .page-item.active a.page-link {
+  background-color: rgba(108, 117, 125, 0.6);
+}
+.br-mainpanel .br-pagebody .br-section-wrapper .pagination .page-link.arrow {
+  color: rgba(108, 117, 125, 0.75);
+}
+@media (min-width: 992px) {
+  .br-mainpanel .br-pagebody .br-section-wrapper .card-columns {
+    column-count: 4;
+    widows: unset;
+  }
+}
+.br-mainpanel .list-btn, .br-mainpanel .signout-btn {
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #aaa;
+  border-radius: 0.2rem;
+}
+.br-mainpanel .list-btn {
+  background-color: #009ff4;
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: 0;
+}
+.br-mainpanel .list-btn:hover {
+  background-color: #00c8e6;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  color: #fff;
+}
+.br-mainpanel .br-footer {
+  width: 100%;
+}
+
+/* Admin login, */
+input#mailAuth:disabled {
+  opacity: 0.2;
+  color: #777;
+}
+
+button#loginSubmit:disabled {
+  color: #aaa;
+  background-color: #123860;
+  border-color: #123860;
+}
+
+.signin-admin input#emplyCode:disabled, .signin-admin input#emplyPass:disabled {
+  opacity: 0.2;
+  color: #777;
+}
+
+/* Add responsibe support to resize labels for mobile screen sizes */
+@media (max-width: 640px) {
+  .br-mainpanel {
+    margin: 0;
+  }
+  .br-mainpanel .br-pagebody {
+    margin: 1rem 0 0;
+  }
+  .br-mainpanel .br-pagebody .br-logo {
+    font-size: 1.12rem !important;
+  }
+  .br-mainpanel .br-pagebody .br-section-wrapper {
+    padding: 2rem 1rem;
+  }
+  .br-mainpanel .br-pagebody .mobile-bg-100 {
+    width: 100%;
+  }
+  .br-mainpanel .br-pagebody .mobile-bg-wrap {
+    align-items: unset !important;
+  }
+  .br-mainpanel .br-pagebody table#goodsTbl tr.child td {
+    position: relative;
+    text-align: left;
+  }
+  .br-mainpanel .br-pagebody table#goodsTbl tr.child td .btn {
+    position: sticky;
+  }
+  .br-mainpanel .br-pagebody table#goodsTbl tr.child td .btn-outline-primary {
+    left: 0;
+  }
+  .br-mainpanel .br-pagebody table#goodsTbl tr.child td .btn-outline-dark {
+    left: 5rem;
+  }
+}
+@media (max-width: 575px) {
+  body {
+    background-color: #fff;
+  }
+  body .br-logo {
+    font-size: 1.12rem !important;
+  }
+  body .br-header .logged-name {
+    font-size: 1rem;
+  }
+  body .br-mainpanel .br-pagebody .br-section-wrapper {
+    background-color: transparent;
+    box-shadow: unset;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  body .br-footer {
+    display: block;
+  }
+  body .br-footer .footer-right {
+    margin-top: 1rem !important;
+    float: right !important;
+  }
+}
+@media (max-width: 460px) {
+  body .br-logo {
+    font-size: 0.9rem !important;
+  }
+  body .br-header .logged-name, body .br-header .cursor-u > p {
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 420px) {
+  body .br-logo {
+    font-size: 0.75rem !important;
+  }
+  body .br-header .logged-name, body .br-header .cursor-u > p {
+    font-size: 0.7rem !important;
+  }
+}
+@media (max-width: 360px) {
+  body .br-logo {
+    font-size: 0.7rem;
+  }
+  body .br-header .logged-name, body .br-header .cursor-u > p {
+    font-size: 0.6rem !important;
+  }
+}
+
+/*# sourceMappingURL=responsibeUser.css.map */

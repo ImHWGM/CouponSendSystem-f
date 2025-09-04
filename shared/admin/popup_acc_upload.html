@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>한국 갤럽 :: 조사원 일괄등록</title>
+    
+    <!-- FOUC 방지 인라인 스타일 -->
+    <style>
+    html { visibility: hidden; opacity: 0; }
+    html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+    </style>
+
+    <!-- FOUC 방지 스크립트 -->
+    <script src="../js/fouc-prevention.js"></script>
+    
+  <!-- Theme Loader - 동적 CSS 로딩 -->
+  <script src="../js/theme-loader.js"></script>
+</head>
+<body>
+<div class="modal-content">
+    <div class="modal-body pd-25">
+        <h4 class="lh-4 mg-b-20 tx-inverse">조사원 일괄등록</h4>
+
+        <!-- (최고관리자(A,B)만 보이는 영역) -->
+        <div id="selectCompanyWrapper" class="form-group mg-t-10">
+            <label for="clientGroup">고객사 선택</label>
+            <select id="clientGroup" class="form-control col-12 mg-t-5">
+            </select>
+        </div>
+
+        <!-- 파일 업로드 -->
+        <div class="custom-file mg-t-20">
+            <input type="file" id="accFile" class="custom-file-input">
+            <label id="fileInfo" class="custom-file-label">파일 선택</label>
+        </div>
+
+        <p class="mg-b-0 mg-t-20 tx-14">
+            업로드 양식을 다운받고 엑셀 파일을 작성해서 업로드해주세요.<br/>
+            *파일은 반드시 엑셀(.xlsx/.xls) 양식으로 올려주세요.
+        </p>
+    </div>
+
+    <div class="modal-footer justify-content-center align-item-center">
+        <button type="button" class="btn btn-primary pd-y-12 pd-x-25 tx-spacing-1"
+                onclick="submitFile()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>파일 등록</span>
+        </button>
+        <button type="button" class="btn btn-secondary pd-y-12 pd-x-25 tx-spacing-1"
+                onclick="downloadExcelTemplate()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5 a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>양식 다운</span>
+        </button>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="../js/boardAdminAccountPopupAccUpload.js"></script>
+</body>
+</html>

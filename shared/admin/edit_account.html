@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <title>한국 갤럽 발송 관리자 페이지</title>
+  
+  <!-- FOUC 방지 인라인 스타일 -->
+  <style>
+  html { visibility: hidden; opacity: 0; }
+  html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+  </style>
+
+  <!-- FOUC 방지 스크립트 -->
+  <script src="../js/fouc-prevention.js"></script>
+
+  <!-- gallup CSS -->
+  <!-- Theme Loader - 동적 CSS 로딩 -->
+  <script src="../js/theme-loader.js"></script>
+</head>
+<body>
+<div class="br-logo"><a href="javascript:void(0)">한국 <i>갤럽</i> 발송 관리자</a></div>
+<div id="brSideleft" class="br-sideleft sideleft-scrollbar"></div>
+<div id="brHeader" class="br-header"></div>
+
+<div class="br-mainpanel">
+  <div class="br-pageheader">
+    <nav class="breadcrumb pd-0 mg-0 tx-12">
+      <a class="breadcrumb-item" href="./account.html">계정관리</a>
+      <span class="breadcrumb-item active">계정관리 상세</span>
+    </nav>
+  </div>
+  <div class="br-pagetitle">
+    <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none"
+         stroke="#0866C6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </svg>
+    <div>
+      <h4>계정관리 상세</h4>
+      <p class="mg-b-0">권한에 따라 계정 정보를 수정할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="br-pagebody">
+    <div class="br-section-wrapper" style="position: relative;">
+      <div class="acc-mng-wrap">
+        <!-- 메시지 표시 영역 추가 -->
+        <div id="messageContainer"></div>
+
+        <div class="form-group row">
+          <label class="form-control-label col-lg-2">권한</label>
+          <select id="accPermissions" class="form-control col-lg-6">
+            <!-- 옵션 동적 설정 -->
+          </select>
+        </div>
+
+        <div class="form-group row">
+          <label class="form-control-label col-lg-2">회원 ID</label>
+          <input id="accId" type="text" class="form-control col-lg-6" value="" readonly>
+        </div>
+
+        <div class="form-group row">
+          <label class="form-control-label col-lg-2">조사원ID</label>
+          <input id="staffNumber" type="text" class="form-control col-lg-6" value="">
+        </div>
+
+        <div class="form-group row">
+          <label class="form-control-label col-lg-2">사원명</label>
+          <input id="accName" type="text" class="form-control col-lg-6" value="">
+        </div>
+
+        <div class="form-group row">
+          <label class="form-control-label col-lg-2">전화번호</label>
+          <input id="accPhone" type="text" class="form-control col-lg-6" value="">
+        </div>
+
+        <div class="form-group row">
+          <label class="form-control-label col-lg-2">비밀번호</label>
+          <input id="newPassword" type="password" class="form-control col-lg-6"
+                 placeholder="새 비밀번호 입력">
+        </div>
+        <div class="form-group row">
+          <label class="form-control-label col-lg-2">비밀번호 재입력</label>
+          <input id="confirmNewPassword" type="password" class="form-control col-lg-6"
+                 placeholder="새 비밀번호 재입력">
+        </div>
+
+        <div class="row align-items-center justify-content-center mg-t-60">
+          <button id="saveBtn" class="btn btn-primary btn-block tx-size-xs col-2">저장</button>
+        </div>
+      </div>
+      
+      <!-- 계정 삭제 버튼 - 오른쪽 아래 모서리에 위치 -->
+      <div style="position: absolute; bottom: 20px; right: 20px;">
+        <span id="deleteAccountBtn" class="tx-danger tx-size-xs" style="font-size: 9pt; cursor: pointer; text-decoration: underline;">계정 삭제</span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="br-footer"></footer>
+
+</div>
+
+<!-- 계정 삭제 확인 모달 -->
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteConfirmModalLabel">계정 삭제 확인</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        정말 삭제하시겠습니까?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">아니오</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">삭제하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../lib/jquery.min.js"></script>
+<script src="../js/compHtml.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/boardAdmin.js"></script>
+<script src="../lib/bootstrap.bundle.min.js"></script>
+<script src="../js/boardEditAccount.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="kr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>error</title>
+
+    <!-- FOUC 방지 인라인 스타일 -->
+    <style>
+    html { visibility: hidden; opacity: 0; }
+    html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+    </style>
+
+    <!-- FOUC 방지 스크립트 -->
+    <script src="./js/fouc-prevention.js"></script>
+
+    <!-- Theme Loader - 동적 CSS 로딩 -->
+    <script src="/js/theme-loader.js"></script>
+  </head>
+
+  <body class="pos-relative">
+
+    <div class="ht-100v d-flex align-items-center justify-content-center">
+      <div class="wd-lg-70p wd-xl-50p tx-center pd-x-40">
+        <h1 class="tx-100 tx-xs-140 tx-normal tx-inverse tx-roboto mg-b-0" id="status-code">404</h1>
+        <h4 class="tx-xs-24 tx-normal tx-primary mg-b-10 lh-5" id="status-message">Page not found</h4>
+        <p class="tx-16 mg-b-30" id="error-message">접근이 허용되지 않은 IP입니다.</p>
+        <div class="d-flex align-items-center justify-content-center">
+            <button class="btn btn-primary pd-x-40 mg-b-10">돌아가기</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+        document.querySelector('button').addEventListener('click',function(){
+        	location.href = '/';
+        })
+        
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        const statusCode = getQueryParam("statusCode");
+        const statusMessage = getQueryParam("statusMessage");
+        const errorMessage = getQueryParam("errorMessage");
+
+        if (statusCode) {
+            document.getElementById("status-code").innerText = statusCode;
+        }
+        if (statusMessage) {
+            document.getElementById("status-message").innerText = decodeURIComponent(statusMessage);
+        }
+        if (errorMessage) {
+            document.getElementById("error-message").innerText = decodeURIComponent(errorMessage);
+        }
+    </script>
+
+  </body>
+</html>

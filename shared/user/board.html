@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="kr">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <title>갤럽 조사원 상품권 발송 시스템</title>
+
+    <!-- FOUC 방지 인라인 스타일 -->
+    <style>
+    html { visibility: hidden; opacity: 0; }
+    html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+    </style>
+
+    <!-- FOUC 방지 스크립트 -->
+    <script src="../js/fouc-prevention.js"></script>
+
+    <!-- Theme Loader - 동적 CSS 로딩 -->
+    <script src="../js/theme-loader.js"></script>
+  </head>
+
+  <body>
+    <div class="header-wrap">
+      <div class="br-logo"><a href="/user/board.html"><i>갤럽</i> 조사원 상품권 발송 시스템</a></div>
+      <div class="br-header">
+          <div class="br-header-right">
+              <nav class="nav">
+                  <div class="dropdown">
+                      <a href="javascript:void(0)" class="nav-link nav-link-profile cursor-u" data-toggle="dropdown">
+                          <span class="logged-name"><b id="userName">◯◯◯</b>님 반갑습니다.</span>
+                          <p class="mg-b-0">발송잔액 : &#8361;<b id="userPay">⚊</b></p>
+                      </a>
+                  </div>
+              </nav>
+          </div>
+      </div>
+    </div>
+
+    <div class="br-mainpanel">
+        <div class="br-pagebody">
+          <div style="font-size: 18px; font-weight: bold; color: tomato;">프로젝트를 클릭하시면 버튼을 통해 상품발송 또는 이력조회를 확인할 수 있습니다.</div>
+          <div class="br-section-wrapper">
+            <div class="bd bd-gray-300 rounded table-responsive">
+              <table id="goodsTbl" class="table table-hover mg-b-0">
+                <thead>
+                  <tr>
+                    <th>프로젝트명</th>
+                    <th>SV명</th>
+                    <th>배정금액</th>
+                    <th>배정수량</th>
+                    <th>사용금액</th>
+                  </tr>
+                </thead>
+                <tbody>
+                <!-- 동적 데이터 할당 -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- pagination : 프로젝트 데이터 5줄 초과할때 -->
+            <div class="ht-80 d-flex align-items-center justify-content-center mg-t-20">
+              <ul id="pagination" class="pagination pagination-circle mg-b-0">
+                <!-- 동적 페이지 할당 -->
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <footer class="br-footer">
+          <div class="footer-left">
+            <div class="mg-b-2">본 시스템은 (주)모바일이앤엠애드의 소유이며, 한국갤럽조사원연구원 외 외부 노출 및 사용이 금지되며, 자료 유출시 법적책임을 물을수 있습니다.</div>
+            <div class="mg-b-2">사업자번호: 215-87-19169 | 사업자주소: 서울시 송파구 법원로9길 26 H비즈니스파크 C동 1303호 | 사업자명: 추민기 | 대표자명: 추민기 | 연락처: 1644-3614</div>
+            <div>Copyright © 2024. Mobile E&MAd. All Rights Reserved.</div>
+          </div>
+          <div class="footer-right d-flex align-items-center">
+            <a class="signout-btn" href="javascript:logOut()">
+              <span>로그아웃</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-out align-middle"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            </a><!-- 임시 페이지이동 -->
+          </div>
+        </footer>
+
+    </div>
+
+    <div id="modaldemo3" class="modal fade">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content bd-0 tx-14">
+          <div class="modal-header pd-y-20 pd-x-25">
+            <h6 class="tx-14 mg-b-0 tx-uppercase tx-inverse tx-bold">환영합니다</h6>
+          </div>
+          <div class="modal-body pd-25">
+            <h4 class="lh-3 mg-b-20">초기 비밀번호를 설정해주세요.</h4>
+            <div class="form-group">
+              <div class="row row-xs">
+                <div class="col-12 mg-t-0"><input type="password" placeholder="비밀번호는 8자 이상, 영문과 숫자를 포함해야 합니다." class="form-control"></div>
+                <div class="col-12 mg-t-10"><input type="password" placeholder="패스워드를 다시한번 입력해주세요" class="form-control" onkeyup="handleKeyUp(event)"></div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary tx-14 tx-uppercase pd-y-12 pd-x-25 mg-r-10" onclick="skipPasswordChange()">건너뛰기</button>
+            <button id="submitBtn" type="button" class="btn btn-primary tx-14 tx-uppercase pd-y-12 pd-x-25" onclick="passValid()">확인</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../lib/jquery.min.js"></script>
+    <script src="../lib/bootstrap.bundle.min.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/sessionConflict.js"></script>
+    <script src="../js/boardUser.js"></script>
+    <script src="../js/pass.js"></script>
+  </body>
+</html>

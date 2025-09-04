@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+<!-- Required meta tags -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<title>한국 갤럽 발송 관리자 페이지</title>
+
+  <!-- FOUC 방지 인라인 스타일 -->
+  <style>
+  html { visibility: hidden; opacity: 0; }
+  html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+  </style>
+
+  <!-- FOUC 방지 스크립트 -->
+  <script src="../js/fouc-prevention.js"></script>
+
+<!-- gallup CSS -->
+  <!-- Theme Loader - 동적 CSS 로딩 -->
+  <script src="../js/theme-loader.js"></script>
+<style>
+  #projTbl th { vertical-align: middle; }
+</style>
+</head>
+<body>
+    <!-- 로고 -->
+    <div class="br-logo"><a href="javascript:void(0)">한국 <i>갤럽</i> 발송 관리자</a></div>
+
+    <!-- 네비 -->
+    <div id="brSideleft" class="br-sideleft sideleft-scrollbar"></div>
+
+    <!-- 헤더 -->
+    <div id="brHeader" class="br-header"></div>
+
+    <!-- 메인 -->
+    <div class="br-mainpanel">
+
+        <div class="br-pageheader">
+          <nav class="breadcrumb pd-0 mg-0 tx-12">
+            <a class="breadcrumb-item" href="./board.html">발송관리</a>
+            <span class="breadcrumb-item active">발송조회</span>
+          </nav>
+        </div>
+        <div class="br-pagetitle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#0866C6" stroke-width="1" ><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <div>
+              <h4>발송조회</h4>
+              <p class="mg-b-0">전체 발송 조회화면</p>
+            </div>
+        </div>
+
+        <div class="br-pagebody">
+            <div class="br-section-wrapper">
+                <div id="searchWrap" class="d-flex justify-content-end">
+                    <div>
+                        <span class="mg-r-5-force">조회기간</span>
+                        <label class="mb-0"><input id="searchDateA" type="date" style="padding: 0.65rem 0.75rem; font-size: 0.875rem; line-height: 1.5; color: #495057; background-color: #fff; background-clip: padding-box; border: 1px solid #ced4da; border-radius: 3px;"></label>
+                        <span class="mg-x-2-force">~</span>
+                        <label class="mg-r-20-force mg-l-0-force mb-0"><input id="searchDateB" type="date" style="padding: 0.65rem 0.75rem; font-size: 0.875rem; line-height: 1.5; color: #495057; background-color: #fff; background-clip: padding-box; border: 1px solid #ced4da; border-radius: 3px;"></label>
+                    </div>
+                    <div class="dataTables_filter pd-0">
+                        <div id="slWrapper" class="parsley-select">
+                            <select class="form-control select2 select2-hidden-accessible">
+                                <option value="전체">전체</option>
+                                <option value="조사원명">조사원명</option>
+                                <option value="조사명">조사명</option>
+                                <option value="상품명">상품명</option>
+                                <option value="발송번호">발송번호</option>
+                            </select>
+                        </div>
+                        <label><input type="search" id="searchTxt" name="q" autocomplete="off" inputmode="search" role="searchbox" readonly onfocus="this.removeAttribute('readonly');"></label>
+                        <a id="searchBtn" class="btn btn-primary text-white">검색</a>
+                        <a id="excelDownBtn" href="javascript:void(0)" class="btn btn-primary ml-2">엑셀 다운로드</a>
+                    </div>
+                </div>
+                
+                <!-- 검색 안내 문구 -->
+                <div class="d-flex justify-content-end mt-2">
+                    <p style="color: #dc3545; font-size: 12pt; margin: 0;">
+                        ※ 이름과 발송번호는 부분검색을 지원하지 않습니다.
+                    </p>
+                </div>
+
+                <div class="bd bd-gray-300 rounded table-responsive">
+                    <table id="projTbl" class="table mg-b-0">
+                        <thead>
+                            <tr>
+                                <th>순번</th>
+                                <th>조사원ID</th>
+                                <th>조사원명</th>
+                                <th>상품코드</th>
+                                <th>상품명</th>
+                                <th>조사명</th>
+                                <th>발송번호</th>
+                                <th>발송수량</th>
+                                <th>발송결과</th>
+                                <th>가격</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <!-- pagination -->
+                <div class="ht-80 d-flex align-items-center justify-content-center mg-t-20">
+                    <ul id="pagination" class="pagination pagination-circle mg-b-0">
+                    <!-- 검색된 데이터 수에 따라 자동 할당 -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 푸터 -->
+        <footer class="br-footer"></footer>
+
+    </div>
+    <!-- Error Message Modal -->
+    <div id="errorModal" class="modal fade">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content tx-size-sm">
+          <div class="modal-body tx-center pd-y-20 pd-x-20">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+            <i class="icon ion-ios-close-outline tx-100 tx-danger lh-1 mg-t-20 d-inline-block"></i>
+            <h4 class="tx-danger tx-semibold mg-b-20">오류 발생</h4>
+            <p id="errorMessage" class="mg-b-20 mg-x-20">오류 메시지가 여기에 표시됩니다.</p>
+            <button type="button" class="btn btn-danger tx-11 tx-uppercase pd-y-12 pd-x-25 tx-mont tx-medium mg-b-20" 
+                    data-dismiss="modal" aria-label="Close">
+              확인
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Excel Download Modal -->
+    <div id="excelDownloadModal" class="modal fade">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h6 class="modal-title">엑셀 다운로드 인증</h6>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group">
+              <label class="form-control-label">비밀번호 <span class="tx-danger">*</span></label>
+              <input type="password" id="downloadPassword" class="form-control" placeholder="비밀번호를 입력하세요">
+            </div>
+            <div class="form-group">
+              <label class="form-control-label">다운로드 사유 <span class="tx-danger">*</span></label>
+              <textarea id="downloadReason" class="form-control" rows="3" placeholder="다운로드 사유를 입력하세요"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary tx-11 tx-uppercase pd-y-12 pd-x-25 tx-mont tx-medium" 
+                    data-dismiss="modal">취소</button>
+            <button type="button" id="confirmDownloadBtn" class="btn btn-primary tx-11 tx-uppercase pd-y-12 pd-x-25 tx-mont tx-medium">
+              다운로드
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../lib/jquery.min.js"></script>
+    <script src="../lib/bootstrap.bundle.min.js"></script>
+    <script src="../js/compHtml.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/boardAdminViewAll.js"></script>
+
+    <script>
+        // 에러 모달 표시 함수
+        function showErrorModal(message) {
+            document.getElementById('errorMessage').textContent = message;
+            $('#errorModal').modal('show');
+        }
+    </script>
+
+</body>
+</html>

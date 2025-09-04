@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+<!-- Required meta tags -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<title>한국 갤럽 발송 관리자 페이지</title>
+
+  <!-- FOUC 방지 인라인 스타일 -->
+  <style>
+  html { visibility: hidden; opacity: 0; }
+  html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+  </style>
+
+  <!-- FOUC 방지 스크립트 -->
+  <script src="../js/fouc-prevention.js"></script>
+
+<!-- gallup CSS -->
+  <!-- Theme Loader - 동적 CSS 로딩 -->
+  <script src="../js/theme-loader.js"></script>
+</head>
+<body>
+    <!-- 로고 -->
+    <div class="br-logo"><a href="javascript:void(0)">한국 <i>갤럽</i> 발송 관리자</a></div>
+
+    <!-- 네비 -->
+    <div id="brSideleft" class="br-sideleft sideleft-scrollbar"></div>
+
+    <!-- 헤더 -->
+    <div id="brHeader" class="br-header"></div>
+
+    <!-- 메인 -->
+    <div class="br-mainpanel">
+
+        <div class="br-pageheader">
+          <nav class="breadcrumb pd-0 mg-0 tx-12">
+            <a class="breadcrumb-item" href="./board.html">발송관리</a>
+            <span class="breadcrumb-item active">신규등록</span>
+            <!--  
+            <a class="breadcrumb-item" href="#">Tables</a>
+            <span class="breadcrumb-item active">Basic Table</span>
+             -->
+          </nav>
+        </div>
+        <div class="br-pagetitle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#0866C6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            <div>
+              <h4>신규등록</h4>
+              <p class="mg-b-0">신규 프로젝트 이름과 프로젝트 기간, 개인정보 수집 기본 문구 등 상세 설정을 입력하고 프로젝트를 등록하세요.</p>
+            </div>
+        </div>
+
+        <div class="br-pagebody">
+            <div class="br-section-wrapper">
+
+              <div class="form-group row">
+                <label class="form-control-label col-lg-2 mg-0 mg-lg-l-0 mg-l-10 pd-l-0">
+                  <span>고객사</span>
+<!--                   <h6 class="tx-warning">*최고 관리자에게만 활성화</h6> -->
+                </label>
+                <select id="clientGroup" class="form-control col-lg-6 mg-x-10 mg-t-10 mg-lg-t-0">
+                  <option label="선택"></option>
+                  <option value="SYSTERS">SYSTERS</option>
+                  <option value="GALLUP">GALLUP</option>
+                </select>
+              </div>
+
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label col-lg-2 mg-0 mg-lg-l-0 mg-l-10 pd-l-0">프로젝트명</label>
+                <input id="newPrjName" type="text" name="" class="form-control col-lg-6 mg-x-10 mg-t-10 mg-lg-t-0">
+              </div>
+
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label mg-0 mg-lg-l-0 mg-l-10 col-lg-2 pd-l-0">프로젝트 기간</label>
+                <input id="newPrjDateA" type="date" name="" class="form-control col-lg-2 mg-x-10 mg-t-10 mg-lg-t-0">
+                <span class="mg-x-2-force">~</span>
+                <input id="newPrjDateB" type="date" name="" class="form-control col-lg-2 mg-x-10 mg-t-10 mg-lg-t-0">
+              </div>
+
+			  <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label col-lg-2 mg-0 mg-lg-l-0 mg-l-10 pd-l-0">MMS제목</label>
+                <input id="newPrjTitle" type="text" name="" class="form-control col-lg-6 mg-x-10 mg-t-10 mg-lg-t-0">
+              </div>
+              
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label col-lg-2 mg-0 mg-lg-l-0 mg-l-10 pd-l-0">전송메시지</label>
+                <input id="newPrjMessage" type="text" name="" class="form-control col-lg-6 mg-x-10 mg-t-10 mg-lg-t-0">
+              </div>
+              
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label mg-0 mg-lg-l-0 mg-l-10 col-lg-2 pd-l-0">개인정보 수집문구</label>
+                <label class="rdiobox d-inline-block mg-x-10 mg-t-10 mg-lg-t-0 mg-b-0">
+                  <input id="newPrjConsentY" name="consent-collect" type="radio" checked>
+                  <span>사용</span>
+                </label>
+                <label class="rdiobox d-inline-block mg-xs-l-20 mg-t-10 mg-lg-t-0 mg-b-0">
+                  <input id="newPrjConsentN" name="consent-collect" type="radio">
+                  <span>미사용</span>
+                </label>
+              </div>
+
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label col-lg-2 mg-0 mg-lg-l-0 mg-l-10 pd-l-0"></label>
+                <textarea id="newPrjConsentTxt" rows="3" class="form-control col-lg-6 mg-x-10 mg-t-10 mg-lg-t-0" placeholder=""></textarea>
+              </div>
+
+              <div id="agrTxtSwc" class="form-group row d-flex align-items-center">
+                <label class="form-control-label col-lg-2 mg-0 mg-lg-l-0 mg-l-10 pd-l-0"></label>
+                <div class="pos-relative col-lg-6 mg-x-10 mg-t-10 mg-lg-t-0 pd-0">
+                  <p class="">수집문구 예시</p>
+                  <div onclick="agrSwcEf(this)" class="br-toggle br-toggle-rounded br-toggle-primary pos-absolute t-0 l-90">
+                    <div class="br-toggle-switch"></div>
+                  </div>
+                </div>
+              </div>
+
+              
+
+              <div class="row align-items-center justify-content-center mg-t-60">
+                <button class="btn btn-primary btn-block tx-size-xs col-2">저장</button>
+              </div>
+
+            </div>
+        </div>
+
+        <!-- 푸터 -->
+        <footer class="br-footer"></footer>
+
+    </div>
+    <script src="../js/compHtml.js"></script>
+    <script src="../js/common.js"></script>
+    <script>
+      // 2025-02-10 add
+      const agrTxtSwc = document.querySelector('#agrTxtSwc');
+      let consTxt = document.querySelector('#newPrjConsentTxt');
+
+      document.querySelectorAll('input[name="consent-collect"]').forEach(rdo => {
+        rdo.addEventListener('click', evt => {
+          let val = rdo.nextElementSibling.textContent.trim();
+          if(val==='미사용'){
+            consTxt.classList.add('d-none');
+            agrTxtSwc.classList.add('d-none');
+            agrTxtSwc.classList.remove('d-flex');
+          } else if (val === '사용') {
+            consTxt.classList.remove('d-none');
+            agrTxtSwc.classList.remove('d-none');
+            agrTxtSwc.classList.add('d-flex');
+          }
+        });
+      });
+
+      // 2025-02-10 add
+      const agreeTxt = "o 개인정보의 수집 및 이용 목적\n - 이벤트 참여 및 경품 발송\no 개인정보 수집 항목\n - 휴대폰 번호\no 개인정보 보유 및 이용 기간\n - 경품 발송일로부터 180일 이후 복구 불가능한 방법으로 삭제\no 개인정보 제 3자 제공에 관한 사항\n응모자의 정보를 '개인정보 처리 목적'에 명시한 범위 내에서만 처리하며, 제 3자에게 제공하지 않습니다.\n단, 정보 주체의 동의, 법률의 특별한 규정 등 개인정보보호법 제17조 및 18조에 해당하는 경우에만 개인정보를 제 3자에게 제공합니다.\n - 취급을 위탁 받는 자: ㈜모바일이앤앰애드\n - 업무내용: 이벤트 경품 발송 관련\n - 제공정보: 휴대폰 번호\n\n※ 위 사항에 동의하지 않으시면 쿠폰 발송이 어렵습니다.";
+      var dscTxa = document.getElementById('newPrjConsentTxt');
+
+      function agrSwcEf (el){
+        el.classList.toggle('on');
+
+        if (el.classList.contains('on')) {
+          consTxt.value = agreeTxt;
+          consTxt.classList.add('ex-on');
+        } else {
+          consTxt.value = '';
+          consTxt.classList.remove('ex-on');
+        }
+      }
+      window.onload = function(){
+        let toggleSwc = document.querySelector('.br-toggle');
+        if(!toggleSwc.classList.contains('on')){
+          agrSwcEf(toggleSwc);
+        }
+      }
+
+      
+      // 페이지 데이터 호출
+      fetch('/api/admin/data/new_prj', {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+      })
+        .then(response => {
+          if (!response.ok) {
+            return response.json().then(data => {
+              throw new Error(data.msg || "Unknown error");
+            });
+          }
+          return response.json();
+        })
+        .then(data => {
+          const adminCreateEventPageInfoList = data.adminCreateEventPageInfoList || [];
+          const selectInput = document.getElementById("clientGroup");
+          const parentElement = selectInput.parentElement;
+
+          selectInput.innerHTML = '';
+          const existingLabel = parentElement.querySelector('p');
+          if (existingLabel) {
+            parentElement.removeChild(existingLabel);
+          }
+
+          if (adminCreateEventPageInfoList.length > 0) {
+            adminCreateEventPageInfoList.forEach(item => {
+              const option = document.createElement("option");
+              option.value = item.seq;
+              option.textContent = item.companyName;
+              selectInput.appendChild(option);
+            });
+            selectInput.style.display = "block";
+          } else {
+            selectInput.style.display = "none";
+            const companyName = data.companyName || "데이터 없음";
+            const label = document.createElement("p");
+            label.textContent = `${companyName}`;
+            parentElement.appendChild(label);
+
+            const option = document.createElement("option");
+            option.value = data.seq;
+            option.textContent = data.companyName || "데이터 없음";
+            selectInput.appendChild(option);
+            selectInput.value = data.seq;
+          }
+        })
+        .catch(error => {
+          console.error("Error:", error);
+          alert("데이터 조회 실패: " + error.message);
+        });
+
+    
+      // 프로젝트 등록
+	  const saveButton = document.querySelector(".btn-primary");
+	  
+	  saveButton.addEventListener("click", () => {
+	    const companySeq = document.getElementById("clientGroup").value;
+	    const eventName = document.getElementById("newPrjName").value.trim();
+	    const title = document.getElementById('newPrjTitle').value.trim();
+	    const message = document.getElementById('newPrjMessage').value.trim();
+	    const periodStartDate = document.getElementById("newPrjDateA").value;
+	    const periodEndDate = document.getElementById("newPrjDateB").value;
+	    const periodStart = periodStartDate ? periodStartDate + "T00:00:00" : "";
+	    const periodEnd = periodEndDate ? periodEndDate + "T23:59:59" : "";
+        const policyTextStatus = document.querySelector("input[name='consent-collect']:checked").id === "newPrjConsentY" ? "Y" : "N";
+	    const policyText = document.getElementById("newPrjConsentTxt").value;
+	    const point = document.getElementById("newPrjAmount").value;
+	    const productAmount = document.getElementById("newPrjQuantity").value;
+	  
+	    // POST 요청
+	    fetch("/api/event/create", {
+	      method: "POST",
+	      headers: {
+	        "Content-Type": "application/json"
+	      },
+	      body: JSON.stringify({
+	        companySeq: companySeq,
+	        eventName: eventName,
+	        title: title,
+	        message: message,
+	        periodStart: periodStart,
+	        periodEnd: periodEnd,
+	        policyTextStatus: policyTextStatus,
+	        policyText: policyText,
+	        point: point,
+	        productAmount: productAmount
+	      })
+	    })
+	      .then(response => {
+	        if (!response.ok) {
+	          return response.json().then(data => {
+	            throw new Error(data.msg || "Unknown error");
+	          });
+	        }
+	        return response.json();
+	      })
+	      .then(data => {
+	        alert(data.msg);
+	        window.location.href = "/admin/board.html";
+	      })
+	      .catch(error => {
+	        alert(error.message);
+	      });
+	  });
+    </script>
+
+</body>
+</html>

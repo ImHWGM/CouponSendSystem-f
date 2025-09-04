@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+<!-- Required meta tags -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<title>한국 갤럽 발송 관리자 페이지</title>
+
+  <!-- FOUC 방지 인라인 스타일 -->
+  <style>
+  html { visibility: hidden; opacity: 0; }
+  html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+  </style>
+
+  <!-- FOUC 방지 스크립트 -->
+  <script src="../js/fouc-prevention.js"></script>
+
+<!-- gallup CSS -->
+  <!-- Theme Loader - 동적 CSS 로딩 -->
+  <script src="../js/theme-loader.js"></script>
+</head>
+<body data-page="product-management">
+    <!-- 로고 -->
+    <div class="br-logo"><a href="javascript:void(0)">한국 <i>갤럽</i> 발송 관리자</a></div>
+
+    <!-- 네비 -->
+    <div id="brSideleft" class="br-sideleft sideleft-scrollbar"></div>
+
+    <!-- 헤더 -->
+    <div id="brHeader" class="br-header"></div>
+
+    <!-- 메인 -->
+    <div class="br-mainpanel">
+        <div class="br-pageheader">
+          <nav class="breadcrumb pd-0 mg-0 tx-12">
+            <a class="breadcrumb-item" href="goods.html">상품관리</a>
+          </nav>
+        </div>
+        <div class="br-pagetitle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#0866C6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <div>
+              <h4>상품관리</h4>
+              <p class="mg-b-0">신규 상품을 등록하고, 등록된 모든 상품정보를 보여줍니다.</p>
+              <p class="mg-b-0">등록된 상품 정보를 수정하거나 원하는 상품을 검색할 수 있습니다.</p>
+<!--               <p class="tx-warning">이 페이지는 최고관리자에게만 노출됩니다.</p> -->
+            </div>
+        </div>
+
+        <div class="br-pagebody">
+
+          <div class="br-section-wrapper">
+
+            <div id="searchWrap">
+                
+              <div class="dataTables_filter pd-0">
+                <div id="slWrapper" class="parsley-select">
+                  <select class="form-control select2 select2-hidden-accessible">
+                    <option value="전체">전체</option>
+                    <option value="상품명">상품명</option>
+                    <option value="상품코드">상품코드</option>
+                    <option value="금액">금액</option>
+                  </select>
+                </div>
+                <label><input type="search" id="searchTxt"></label>
+                <a id="searchBtn" href="javascript:void(0)" class="btn btn-primary">검색</a>
+              </div>
+
+              <div class="btn-group">
+                <button id="addNewAcc" class="btn btn-light bd-1 bd-gray-400">
+                  <span>상품 새로고침</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-l-4"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                </button>
+                <!-- 2024-12-26 상품등록/전시 버튼 삭제
+                <button id="addNewAcc" onclick="go2page('./popup_goods_upload', 'popup')" class="btn btn-light bd-1 bd-gray-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                  <span>상품등록</span>
+                </button>
+				-->
+                <div class="dropdown">
+                  <a href="javascript:void(0)" class="tx-gray-800 d-inline-block dropdown-btn">
+                    <div class="ht-45 pd-x-8 pd-r-12 bd bd-l-0 d-flex align-items-center justify-content-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                      <span class="">고객사 선택</span>
+                    </div>
+                  </a>
+
+                  <div class="dropdown-menu wd-300 pd-0">
+
+                    <div class="d-flex align-items-center justify-content-between pd-y-10 pd-t-15 pd-x-20 bd-b bd-gray-200">
+                      <label class="tx-11 tx-uppercase tx-bold tx-spacing-2 mg-b-0">고객사 리스트</label>
+                    </div>
+                
+                    <div class="media-list" id="company-list">
+
+                      <a href="javascript:void(0)" class="media-list-link" data-id="ccSYSTERS">
+                        <div class="media pd-x-20 pd-y-15">
+                          <div class="media-body mg-l-0-force">
+                            <div class="d-flex align-items-center justify-content-between mg-b-0-force">
+                              <div class="d-flex align-items-center">
+                                <p class="tx-gray-800 d-inline-block comp-name">시스터즈</p>
+                              </div>
+                              <!-- 
+                              <button class="tx-gray-500 bd-0 include-goods-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-r-2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                                상품전시
+                              </button>
+                              -->
+                            </div>
+                          </div>
+                        </div>
+                      </a>
+
+                      <a href="javascript:void(0)" class="media-list-link" data-id="ccGALLUP">
+                        <div class="media pd-x-20 pd-y-15">
+                          <div class="media-body mg-l-0-force">
+                            <div class="d-flex align-items-center justify-content-between mg-b-0-force">
+                              <div class="d-flex align-items-center">
+                                <p class="tx-gray-800 d-inline-block comp-name">갤럽</p>
+                              </div>
+                              <!-- 
+                              <button class="tx-gray-500 bd-0 include-goods-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mg-r-2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                                상품전시
+                              </button>
+                              -->
+                            </div>
+                          </div>
+                        </div>
+                      </a>
+
+					  <!-- 
+                      <div class="card-footer tx-center bg-white-9">
+                        <a href="javascript:alert('dev: 고객사 5개 이상일 경우 노출, 신규 페이지(기업관리)로 연결 예정')" class="tx-12 d-flex align-items-center justify-content-center">
+                          <span>더보기&nbsp;</span>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                      </div>
+                      -->
+                      
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+            </div> <!--searchWrap-->
+
+            <div class="bd bd-gray-300 rounded table-responsive">
+              <table id="projTbl" class="table mg-b-0">
+                <thead>
+                  <tr>
+                    <th>순번</th>
+                    <th>상품명</th>
+                    <th>상품코드</th>
+                    <th>금액</th>
+                  </tr>
+                </thead>
+                <tbody id="product-list">
+                  <tr>
+                    <td>5</td>
+                    <td>수서역-부산역 도보 할인권</td>
+                    <td>gc00005</td>
+                    <td>10,000</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>H비즈니스 제설 체험권</td>
+                    <td>gc00004</td>
+                    <td>100,000</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>정관장 더치 커피 상품권</td>
+                    <td>gc00003</td>
+                    <td>1,000,000</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>H비즈니스 행복 식권</td>
+                    <td>gc00002</td>
+                    <td>200,000,000</td>
+                  </tr>
+                  <td>1</td>
+                    <td>정우네 금액 할인권</td>
+                    <td>gc00001</td>
+                    <td>500</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- pagination : 데이터 5줄 초과할때 -->
+            <div class="ht-80 d-flex align-items-center justify-content-center mg-t-20">
+                <ul class="pagination pagination-circle mg-b-0" id="pagination-container">
+                    <li class="page-item hidden-xs-down">
+                        <a class="page-link arrow" href="javascript:void(0)" aria-label="First">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="17,4 10,12 17,20"></polyline>
+                            <polyline points="12,4 5,12 12,20"></polyline>
+                        </svg>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link arrow" href="javascript:void(0)" aria-label="Previous">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15,4 8,12 15,20"></polyline>
+                        </svg>
+                        </a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="javascript:void(0)">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item hidden-xs-down"><a class="page-link" href="javascript:void(0)">3</a></li>
+                    <li class="page-item hidden-xs-down"><a class="page-link" href="javascript:void(0)">4</a></li>
+                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                    <li class="page-item"><a class="page-link" href="javascript:void(0)">10</a></li>
+                    <li class="page-item">
+                        <a class="page-link arrow" href="javascript:void(0)" aria-label="Next">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9,4 16,12 9,20"></polyline>
+                        </svg>
+                        </a>
+                    </li>
+                    <li class="page-item hidden-xs-down">
+                        <a class="page-link arrow" href="javascript:void(0)" aria-label="Last">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="7,4 14,12 7,20"></polyline>
+                            <polyline points="12,4 19,12 12,20"></polyline>
+                        </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+          </div>
+      </div>
+
+      <!-- 푸터 -->
+      <footer class="br-footer"></footer>
+
+    </div>
+    <script src="../js/compHtml.js"></script>
+    <script src="../js/common.js"></script>
+
+    <script>
+      document.querySelector('.dropdown-btn').addEventListener('click', evt =>{
+
+        const dropdownMenu = document.querySelector('.dropdown-menu');
+
+        if (dropdownMenu.style.display === 'block') {
+          dropdownMenu.style.display = 'none';
+        } else {
+          dropdownMenu.style.display = 'block';
+        }
+      });
+      
+      function closeDropdown() {
+    	  const dropdownMenu = document.querySelector('.dropdown-menu');
+    	  if (dropdownMenu.style.display === 'block') {
+    	      dropdownMenu.style.display = 'none';
+    	  }
+      }
+  
+      // 페이지 로드 이벤트
+  	  document.addEventListener('DOMContentLoaded', function () {
+  		  goToPage(1);
+  	  });
+      
+      // 검색 버튼 클릭 이벤트
+      document.getElementById('searchBtn').addEventListener('click', function () {
+    	  goToPage(1);
+  	  });
+      
+      function goToPage(page) {
+    	  const addNewAccElement = document.getElementById('addNewAcc');
+    	  const companySeq = addNewAccElement?.dataset?.companySeq || '';
+    	  const type001 = document.querySelector('#slWrapper select').value;
+    	  const search = document.getElementById('searchTxt').value;
+    	  
+    	  fetch(`/api/product/admin/data/goods?pagination.page=${page}&companySeq=${companySeq}&type001=${type001}&search=${search}`, {
+            method: 'GET',
+            headers: {
+              'Content-Type': 'application/json'
+            }
+          })
+          .then(response => {
+            if (!response.ok) {
+              return response.json().then(data => {
+                throw new Error(data.msg || "Unknown error");
+              });
+            }
+            return response.json();
+          })
+          .then(data => {
+           pageRendering(data);
+          })
+          .catch(error => {
+            console.error("Error:", error);
+            alert("데이터 조회 실패: " + error.message);
+          });
+      }
+  	  
+      function pageRendering(data) {
+    	// 고객사 리스트
+    	if (data.sysStat001 === "B") {
+	        const dropdownElement = document.querySelector('.dropdown');
+	        if (dropdownElement) {
+	            dropdownElement.remove();
+	        }
+	    } else {
+	    	const companyListContainer = document.getElementById('company-list');
+		    companyListContainer.innerHTML = '';
+	        
+		    if (!data.companyList || data.companyList.length === 0) {
+		        const emptyCompany = document.createElement('div');
+		        emptyCompany.className = 'media pd-x-20 pd-y-15';
+		        emptyCompany.innerHTML = `
+		            <div class="media-body mg-l-0-force">
+		                <p class="tx-gray-800 text-center">등록된 고객사가 없습니다.</p>
+		            </div>
+		        `;
+		        companyListContainer.appendChild(emptyCompany);
+		    } else {
+		        data.companyList.forEach(company => {
+		            const companyItem = document.createElement('a');
+		            companyItem.href = 'javascript:void(0)';
+		            companyItem.className = 'media-list-link';
+		            companyItem.dataset.companySeq = company.companySeq;
+	        
+		            companyItem.innerHTML = `
+		                <div class="media pd-x-20 pd-y-15">
+		                    <div class="media-body mg-l-0-force">
+		                        <div class="d-flex align-items-center justify-content-between mg-b-0-force">
+		                            <div class="d-flex align-items-center">
+		                                <p class="tx-gray-800 d-inline-block comp-name">${company.companyName || "-"}</p>
+		                            </div>
+		                        </div>
+		                    </div>
+		                </div>
+		            `;
+		            companyListContainer.appendChild(companyItem);
+		        });
+		    }
+	    }
+	      
+	    // 상품 리스트
+	    const productListContainer = document.getElementById('product-list');
+	    productListContainer.innerHTML = '';
+	    const pagination = data.pagination;
+        
+	    if (!data.productList || data.productList.length === 0) {
+	        const emptyRow = document.createElement('tr');
+	        emptyRow.innerHTML = `<td colspan="4" class="text-center">등록된 상품이 없습니다.</td>`;
+	        productListContainer.appendChild(emptyRow);
+        } else {
+        	let sequence = pagination.total - ((pagination.currentPage - 1) * pagination.limit);
+     	    const sortedProductList = data.productList.sort((a, b) =>
+     	        (a.resGoodsNm || "").localeCompare(b.resGoodsNm || "", 'ko-KR')
+     	    );
+        
+     	    sortedProductList.forEach(product => {
+     	        const productRow = document.createElement('tr');
+     	        productRow.innerHTML = `
+     	            <td>${sequence--}</td>
+     	            <td>${product.resGoodsNm || "데이터 없음"}</td>
+     	            <td>${product.resGoodsId || "데이터 없음"}</td>
+     	            <td>${product.resTotalPrice !== null && product.resTotalPrice !== undefined ? product.resTotalPrice.toLocaleString('ko-KR') : "데이터 없음"}</td>
+     	        `;
+     	        productListContainer.appendChild(productRow);
+     	    });
+     	}
+	    
+	    // 페이지네이션
+	    const paginationContainer = document.getElementById('pagination-container');
+        paginationContainer.innerHTML = '';
+
+        paginationContainer.innerHTML += `
+            <li class="page-item hidden-xs-down ${data.pagination.currentPage === 1 ? 'disabled' : ''}">
+                <a class="page-link arrow" onclick="goToPage(1)" aria-label="Previous">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+	                <polyline points="17,4 10,12 17,20"></polyline>
+	                <polyline points="12,4 5,12 12,20"></polyline>
+            	</svg>
+            	</a>
+            </li>
+        `;
+
+        paginationContainer.innerHTML += `
+            <li class="page-item ${data.pagination.currentPage === 1 ? 'disabled' : ''}">
+                <a class="page-link arrow" onclick="goToPage(${data.pagination.currentPage - 1})" aria-label="Previous">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+	                <polyline points="15,4 8,12 15,20"></polyline>
+	            </svg>
+                </a>
+            </li>
+        `;
+
+        for (let i = 1; i <= pagination.totalPages; i++) {
+            paginationContainer.innerHTML += `
+                <li class="page-item ${data.pagination.currentPage === i ? 'active' : ''}">
+                    <a class="page-link" onclick="goToPage(${i})">${i}</a>
+                </li>
+            `;
+        }
+
+        paginationContainer.innerHTML += `
+            <li class="page-item ${data.pagination.currentPage === data.pagination.totalPages ? 'disabled' : ''}">
+                <a class="page-link arrow" onclick="goToPage(${data.pagination.currentPage + 1})"aria-label="Next">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+	                <polyline points="9,4 16,12 9,20"></polyline>
+	            </svg>
+	            </a>
+            </li>
+        `;
+
+        paginationContainer.innerHTML += `
+            <li class="page-item ${data.pagination.currentPage === data.pagination.totalPages ? 'disabled' : ''}">
+                <a class="page-link arrow" onclick="goToPage(${data.pagination.totalPages})" aria-label="Last">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+	                <polyline points="7,4 14,12 7,20"></polyline>
+	                <polyline points="12,4 19,12 12,20"></polyline>
+	            </svg>
+	            </a>
+            </li>
+        `;
+	      
+	    // 새로고침 버튼
+	    const refreshButton = document.getElementById('addNewAcc');
+		    refreshButton.dataset.companySeq = data.companySeq;
+	    }
+
+		// 고객사명, 상품 새로고침 클릭 이벤트
+		document.addEventListener('click', function (event) {
+		    const target = event.target;
+		
+		    // 고객사명 클릭 처리
+		    if (target.closest('.comp-name')) {
+		        const companyElement = target.closest('.media-list-link');
+		        const companySeq = companyElement?.dataset?.companySeq;
+		
+		        if (companySeq) {
+		            fetch(`/api/product/admin/data/goods?companySeq=${companySeq}`, {
+		                method: 'GET',
+		                headers: {
+		                    'Content-Type': 'application/json',
+		                },
+		            })
+		            .then((response) => {
+		                if (!response.ok) {
+		                    return response.json().then((data) => {
+		                        throw new Error(data.msg || 'Unknown error');
+		                    });
+		                }
+		                return response.json();
+		            })
+		            .then((data) => {
+		                pageRendering(data);
+		                alert("고객사가 변경되었습니다.");
+		                closeDropdown();
+		            })
+		            .catch((error) => {
+		                console.error('Error:', error);
+		                alert('데이터 조회 실패: ' + error.message);
+		            });
+		        } else {
+		            console.error('Error: companySeq is null or undefined.');
+		        }
+		        return;
+		    }
+		
+		    // 새로고침 버튼 클릭 처리
+		    if (target.closest('#addNewAcc')) {
+		    	spinner();
+		    	
+		        const refreshButton = target.closest('#addNewAcc');
+		        const companySeq = refreshButton?.dataset?.companySeq || '';
+		
+		        fetch(`/api/product/admin/data/goods?companySeq=${companySeq}`, {
+		            method: 'GET',
+		            headers: {
+		                'Content-Type': 'application/json',
+		            },
+		        })
+		        .then((response) => {
+		            if (!response.ok) {
+		                return response.json().then((data) => {
+		                    throw new Error(data.msg || 'Unknown error');
+		                });
+		            }
+		            return response.json();
+		        })
+		        .then((data) => {
+		            pageRendering(data);
+		            alert("상품 새로고침이 완료되었습니다.");
+		            rmvSpinner();
+		        })
+		        .catch((error) => {
+		            console.error('Error:', error);
+		            alert('데이터 조회 실패: ' + error.message);
+		        });
+		        return;
+		    }
+		});
+    </script>
+</body>
+</html>

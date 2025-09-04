@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <title>한국 갤럽 :: 조사원 일괄등록</title>
+
+    <!-- FOUC 방지 인라인 스타일 -->
+    <style>
+    html { visibility: hidden; opacity: 0; }
+    html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+    </style>
+
+    <!-- FOUC 방지 스크립트 -->
+    <script src="../js/fouc-prevention.js"></script>
+
+    <!-- gallup CSS -->
+  <!-- Theme Loader - 동적 CSS 로딩 -->
+  <script src="../js/theme-loader.js"></script>
+    
+    <style>
+        /* 권한별 행 스타일 */
+        .auth-admin {
+            background-color: #fff2f2 !important;
+        }
+        .auth-company {
+            background-color: #f2f9ff !important;
+        }
+        .auth-sv {
+            background-color: #fff9f2 !important;
+        }
+        .auth-researcher {
+            background-color: #f4f9f4 !important;
+        }
+
+        /* 권한 배지 스타일 */
+        .auth-badge {
+            padding: 3px 8px !important;
+            border-radius: 12px !important;
+            font-size: 11px !important;
+            font-weight: bold !important;
+            display: inline-block !important;
+            text-decoration: none !important;
+        }
+
+        table .auth-badge {
+            color: white !important;
+        }
+        .auth-badge.auth-admin {
+            background-color: #ff4757 !important;
+            color: white !important;
+        }
+        .auth-badge.auth-company {
+            background-color: #3742fa !important;
+            color: white !important;
+        }
+        .auth-badge.auth-sv {
+            background-color: #ffa502 !important;
+            color: white !important;
+        }
+        .auth-badge.auth-researcher {
+            background-color: #27ae60 !important;
+            color: white !important;
+        }
+        .auth-badge.auth-unknown {
+            background-color: #747d8c !important;
+            color: white !important;
+        }
+
+        /* 등록된 조사원 태그 권한별 스타일 */
+        .tag.tag-auth-admin {
+            background-color: transparent !important;
+            border: 2px solid #ff4757 !important;
+            color: #ff4757 !important;
+            font-weight: bold !important;
+        }
+
+        .tag.tag-auth-company {
+            background-color: transparent !important;
+            border: 2px solid #3742fa !important;
+            color: #3742fa !important;
+            font-weight: bold !important;
+        }
+
+        .tag.tag-auth-sv {
+            background-color: transparent !important;
+            border: 2px solid #ffa502 !important;
+            color: #ffa502 !important;
+            font-weight: bold !important;
+        }
+
+        .tag.tag-auth-researcher {
+            background-color: transparent !important;
+            border: 2px solid #27ae60 !important;
+            color: #27ae60 !important;
+            font-weight: bold !important;
+        }
+
+        .tag.tag-auth-unknown {
+            background-color: transparent !important;
+            border: 2px solid #747d8c !important;
+            color: #747d8c !important;
+            font-weight: bold !important;
+        }
+        
+        /* 파일 입력 커스텀 스타일 */
+        .custom-file-input {
+            opacity: 0 !important;
+            position: absolute !important;
+            z-index: -1 !important;
+            width: 0.1px !important;
+            height: 0.1px !important;
+            overflow: hidden !important;
+        }
+        
+        /* 스피너 스타일 */
+        .spinner-border-sm {
+            width: 1rem;
+            height: 1rem;
+            border-width: 0.15em;
+        }
+        
+        .spinner-border {
+            display: inline-block;
+            width: 2rem;
+            height: 2rem;
+            vertical-align: text-bottom;
+            border: 0.25em solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: spinner-border 0.75s linear infinite;
+        }
+        
+        @keyframes spinner-border {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-white">
+<div class="modal-content bd-0">
+    <div class="modal-body pd-25">
+        <h4 class="lh-4 mg-b-20 tx-inverse" id="companyEventTitle" style="visibility: hidden;">조사원 등록</h4>
+        <p class="br-section-text mg-b-5">등록된 조사원</p>
+        <div class="bootstrap-tagsinput acc" id="assignedMembers">
+            <span class="tag label" data-uc="UC00005"><span></span><a href="javascript:void(0)">hani<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0866C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></a></span>
+            <span class="tag label" data-uc="UC00004"><span></span><a href="javascript:void(0)">minji<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0866C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></a></span>
+            <span class="tag label" data-uc="UC00003"><span></span><a href="javascript:void(0)">daniel<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0866C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></a></span>
+            <span class="tag label" data-uc="UC00002"><span></span><a href="javascript:void(0)">hyein<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0866C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></a></span>
+            <span class="tag label" data-uc="UC00001"><span></span><a href="javascript:void(0)">hearin<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0866C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></a></span>
+        </div>
+
+        <div class="row mg-t-10">
+            <label class="col-4 form-control-label d-flex align-items-center justify-content-end mg-b-0">
+                <h5 class="mg-b-0">빠른 등록 ></h5>
+            </label>
+            <div class="col-6">
+                <div class="input-group">
+                    <input id="addedCode" type="text" class="form-control" placeholder="조사원ID를 입력해주세요" onkeyup="handleKeyUp(event, this)">
+                    <div class="input-group-append">
+                        <span class="input-group-text pd-x-20 cursor-p" onclick="fastRegist(this)">등록</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mg-t-10">
+            <label class="col-4 form-control-label d-flex align-items-center justify-content-end mg-b-0">
+                <h5 class="mg-b-0">엑셀 등록 ></h5>
+            </label>
+            <div class="col-6 d-flex" style="align-items: center;">
+                <div class="custom-file">
+                    <input type="file" id="excelInput" class="custom-file-input" accept=".xlsx, .xls">
+                    <label for="excelInput" class="custom-file-label" style="margin-bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">파일을 업로드해주세요</label>
+                </div>
+                <button type="button" class="btn mg-l-6 input-group-text pd-x-20 cursor-p" onclick="handleExcelUpload()">등록</button>
+                <button type="button" class="btn mg-l-6 btn-secondary pd-x-15 tx-spacing-1" onclick="downloadRegistrationExcelTemplate()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5 a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>양식 다운</span>
+                </button>
+            </div>
+        </div>
+
+        <p class="br-section-text mg-t-10 mg-b-0">조사원 전체 리스트</p>
+        <div class="bd-gray-300 rounded table-responsive mg-t-20" id="goodsAddTblWrap">
+            <table id="goodsAddTbl" class="table mg-b-0">
+                <tbody id="memberListBody">
+                <!-- 헤더행 추가 -->
+                <tr>
+                    <th>번호</th>
+                    <th>조사원이름</th>
+                    <th>조사원ID</th>
+                    <th>권한</th>
+                    <th>등록여부</th>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div class="modal-footer justify-content-center align-items-center">
+        <button type="button" class="btn btn-primary pd-y-12 pd-x-25 tx-spacing-1" id="saveButton">
+            <span>저장</span>
+        </button>
+    </div>
+
+</div>
+
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 파일 선택 시 라벨 변경
+        const excelInput = document.getElementById('excelInput');
+        const fileLabel = document.querySelector('label[for="excelInput"]');
+        
+        excelInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const fileName = this.files[0].name;
+                fileLabel.textContent = fileName;
+                fileLabel.style.color = '#495057'; // 선택된 파일명의 색상을 더 진하게
+                fileLabel.title = fileName; // 전체 파일명을 툴팁으로 표시
+            } else {
+                fileLabel.textContent = '파일을 업로드해주세요';
+                fileLabel.style.color = ''; // 기본 색상으로 복원
+                fileLabel.title = ''; // 툴팁 제거
+            }
+        });
+
+        // 프로젝트 조사원 등록 페이지 데이터 전송
+        const urlParams = new URLSearchParams(window.location.search);
+        const eventSeq = urlParams.get('eventSeq');
+
+        fetch(`/api/admin/data/popup_prj_reg_acc?seq=${encodeURIComponent(eventSeq)}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+        .then((response) => {
+            if (!response.ok) {
+                return response.json().then((data) => {
+                    throw new Error(data.msg || 'Unknown error');
+                });
+            }
+            return response.json();
+        })
+        .then((data) => {
+            // 제목 수정
+            const eventTitle = document.getElementById('companyEventTitle');
+            if (eventTitle && data.companyName && data.eventName) {
+                eventTitle.textContent = `${data.companyName} ${data.eventName} 조사원 등록`;
+                eventTitle.style.visibility = 'visible'; // 데이터 로딩 완료 후 표시
+            }
+
+            // 조사원 전체 리스트 렌더링
+            const memberListBody = document.getElementById('memberListBody');
+            const companyStand = document.getElementById('assignedMembers');
+
+            if (memberListBody && data.compRegMemList) {
+                memberListBody.innerHTML = '';
+                companyStand.innerHTML = '';
+
+                const headerRow = document.createElement('tr');
+                headerRow.innerHTML = `
+                    <th>번호</th>
+                    <th>조사원이름</th>
+                    <th>조사원ID</th>
+                    <th>권한</th>
+                    <th>등록여부</th>
+                `;
+                memberListBody.appendChild(headerRow);
+
+                // 조사원 이름 기준으로 가나다 순 정렬
+                const sortedMembers = [...data.compRegMemList].sort((a, b) => {
+                    return a.name.localeCompare(b.name, 'ko', { sensitivity: 'base' });
+                });
+
+                sortedMembers.forEach((member, index) => {
+                    const row = document.createElement('tr');
+                    const seq = index + 1;
+                    
+                    // 권한별 스타일 클래스 추가
+                    const authClass = getAuthClass(member.authStatus);
+                    row.classList.add(authClass);
+
+                    row.dataset.idx = seq;
+                    row.dataset.memberSeq = member.memberSeq;
+                    row.dataset.name = member.name || '';
+                    row.dataset.id = member.id || '';
+                    row.dataset.status = member.status;
+                    row.dataset.editable = member.editable;
+                    row.dataset.staffId = member.staffId || '';
+                    row.dataset.authStatus = member.authStatus || '';
+
+                    row.innerHTML = `
+                        <td>${seq}</td>
+                        <td>${member.name}</td>
+                        <td>${member.staffId}</td>
+                        <td><span class="auth-badge ${authClass}">${getAuthText(member.authStatus)}</span></td>
+                        <td>
+                            <input type="checkbox" ${member.status === 'C' ? 'checked' : ''} ${member.editable ? '' : 'disabled'}>
+                        </td>
+                    `;
+
+                    memberListBody.appendChild(row);
+
+                    if (member.status === 'C') {
+                        const newSpan = document.createElement('span');
+                        newSpan.classList.add('tag', 'label');
+                        
+                        // 권한별 색상 클래스 추가
+                        const authClass = getAuthClass(member.authStatus);
+                        newSpan.classList.add('tag-' + authClass);
+                        
+                        newSpan.setAttribute('data-uc', member.id);
+                        newSpan.setAttribute('data-name', member.name); // 정렬을 위한 데이터 속성 추가
+
+                        const innerSpan = document.createElement('span');
+                        innerSpan.textContent = member.name;
+
+                        const innerSpan2 = document.createElement('span');
+                        innerSpan2.textContent = "(" + member.staffId + ")";
+
+                        const aEl = document.createElement('a');
+                        aEl.href = 'javascript:void(0)';
+                        const svgColor = getAuthColor(member.authStatus);
+                        aEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                            viewBox="0 0 24 24" fill="none" stroke="${svgColor}" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>`;
+
+                        newSpan.appendChild(innerSpan);
+                        newSpan.appendChild(innerSpan2);
+                        if (member.editable) {
+                            newSpan.appendChild(aEl);
+                            companyStand.appendChild(newSpan);
+
+                            aEl.addEventListener('click', function () {
+                                removeTag(newSpan, row);
+                            });
+                        } else {
+                            companyStand.appendChild(newSpan);
+                        }
+                    }
+                });
+
+                // 초기 태그들을 가나다 순으로 정렬
+                sortTagsByName();
+
+                addCheckboxListeners(eventSeq);
+            }
+        })
+        .catch((error) => {
+            console.error('Error:', error);
+            // 에러 발생 시 명확한 오류 메시지 표시
+            const eventTitle = document.getElementById('companyEventTitle');
+            if (eventTitle) {
+                eventTitle.textContent = '데이터를 불러오는데 실패했습니다';
+                eventTitle.style.visibility = 'visible';
+                eventTitle.style.color = '#dc3545'; // 빨간색으로 표시
+            }
+            alert(error.message);
+        });
+    });
+
+    function addCheckboxListeners(eventSeq) {
+        document
+        .querySelectorAll('#memberListBody tr td input[type="checkbox"]')
+        .forEach((chkbox) => {
+            chkbox.addEventListener('change', function () {
+                const prTr = chkbox.closest('tr');
+                const selGcode = prTr.dataset.id;
+                const selGname = prTr.dataset.name;
+                const currentStatus = prTr.dataset.status;
+                console.log(prTr.dataset);
+                const selGnumber = prTr.dataset.staffId;  // 조사원ID
+
+                let newStatus = '';
+                let addTagFlag = false;
+
+                if (chkbox.checked) {
+                    addTagFlag = true;
+
+                    if (currentStatus === 'U') {
+                        newStatus = 'UC';
+                    } else if (currentStatus === 'CU') {
+                        newStatus = 'C';  // 상태 복원
+                    }
+                } else {
+                    if (currentStatus === 'C') {
+                        newStatus = 'CU'; // 표기삭제
+                    } else if (currentStatus === 'UC') {
+                        newStatus = 'U';  // 상태 복원
+                    }
+                }
+
+                prTr.dataset.status = newStatus;
+
+                if (addTagFlag) {
+                    addTag(selGcode, selGname, selGnumber, prTr.dataset.authStatus);
+                    prTr.classList.add('displayed');
+                } else {
+                    removeTagGc(selGcode);
+                    prTr.classList.remove('displayed');
+                }
+            });
+        });
+
+        document.getElementById('saveButton').addEventListener('click', async function () {
+            const saveButton = this;
+            const originalText = saveButton.innerHTML;
+            
+            // 로딩 상태 표시
+            saveButton.disabled = true;
+            saveButton.innerHTML = '<span class="spinner-border spinner-border-sm mg-r-5" role="status" aria-hidden="true"></span>저장 중...';
+            saveButton.className = 'btn btn-secondary pd-y-12 pd-x-25 tx-spacing-1';
+            
+            try {
+                const result = await regMembers(eventSeq);
+                
+                // 버튼 상태 복원
+                saveButton.disabled = false;
+                saveButton.innerHTML = originalText;
+                saveButton.className = 'btn btn-primary pd-y-12 pd-x-25 tx-spacing-1';
+                
+                if (result) {
+                    // 결과 모달 표시
+                    showSaveResultModal(result);
+                } else {
+                    // 변경사항 없음 모달 표시
+                    showNoChangesModal();
+                }
+            } catch (error) {
+                // 오류 발생 시 버튼 상태 복원
+                saveButton.disabled = false;
+                saveButton.innerHTML = originalText;
+                saveButton.className = 'btn btn-primary pd-y-12 pd-x-25 tx-spacing-1';
+                
+                console.error('저장 중 오류:', error);
+                showErrorModal(error.message);
+            }
+        });
+    }
+
+    function addTag(code, name, number, authStatus) {
+        const companyStand = document.getElementById('assignedMembers');
+        const newSpan = document.createElement('span');
+        newSpan.classList.add('tag', 'label');
+        
+        // 권한별 색상 클래스 추가
+        const authClass = getAuthClass(authStatus);
+        newSpan.classList.add('tag-' + authClass);
+        
+        newSpan.setAttribute('data-uc', code);
+        newSpan.setAttribute('data-name', name); // 정렬을 위한 데이터 속성 추가
+
+        console.log(number);
+
+        const innerSpan = document.createElement('span');
+        innerSpan.textContent = name;
+
+        const innerSpan2 = document.createElement('span');
+        innerSpan2.textContent = "(" + number + ")";
+
+        const aEl = document.createElement('a');
+        aEl.href = 'javascript:void(0)';
+        const svgColor = getAuthColor(authStatus);
+        aEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+            viewBox="0 0 24 24" fill="none" stroke="${svgColor}" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>`;
+
+        newSpan.appendChild(innerSpan);
+        newSpan.appendChild(innerSpan2);
+        newSpan.appendChild(aEl);
+        companyStand.appendChild(newSpan);
+
+        // 태그 추가 후 정렬
+        sortTagsByName();
+
+        aEl.addEventListener('click', function () {
+            removeTag(newSpan, null);
+        });
+    }
+
+    function removeTagGc(dt) {
+        const companyStand = document.getElementById('assignedMembers');
+        const makedSpan = companyStand.querySelector(`span[data-uc="${dt}"]`);
+
+        if (makedSpan) {
+            makedSpan.remove();
+        }
+
+        const addedTr = document.querySelector(`#memberListBody tr[data-id="${dt}"]`);
+        if (addedTr) {
+            addedTr.classList.remove('displayed');
+            addedTr.querySelector('td input[type="checkbox"]').checked = false;
+        }
+    }
+
+    function removeTag(sp, tr) {
+        let dataUc;
+        let relatedTr;
+
+        if (sp) {
+            dataUc = sp.getAttribute('data-uc');
+            relatedTr = document.querySelector(`#memberListBody tr[data-id="${dataUc}"]`);
+        }
+
+        if (tr) {
+            relatedTr = tr;
+        }
+
+        if (relatedTr) {
+            const checkbox = relatedTr.querySelector('td input[type="checkbox"]');
+
+            if (checkbox) {
+                checkbox.checked = false;
+                checkbox.dispatchEvent(new Event('change'));
+            }
+        }
+
+        if (sp) {
+            sp.remove();
+        }
+    }
+
+    function fastRegist(gCodeElement) {
+        let inputEl = gCodeElement.closest('.input-group').querySelector('#addedCode');
+        let query = inputEl.value.trim();
+        if (query.length < 2) {
+            alert('최소 2글자 이상 입력해야 합니다.');
+            return;
+        }
+
+        let rows = Array.from(document.querySelectorAll('#goodsAddTbl tbody tr'));
+        let matchingRows = rows.filter(row => {
+            let name = (row.dataset.name || row.dataset.un || '').toLowerCase();
+            let code = (row.dataset.id || row.dataset.uc || '').toLowerCase();
+            let staff = (row.dataset.staffId || (row.querySelector('td:nth-child(4)') ? row.querySelector('td:nth-child(4)').textContent : '')).toLowerCase();
+            return name.includes(query.toLowerCase()) || code.includes(query.toLowerCase()) || staff.includes(query.toLowerCase());
+        });
+
+        if (matchingRows.length === 0) {
+            alert('해당하는 조사원이 존재하지 않습니다.');
+            return;
+        } else if (matchingRows.length === 1) {
+            processSelectedRow(matchingRows[0]);
+        } else {
+            showSelectionModal(matchingRows);
+        }
+    }
+
+    function processSelectedRow(row) {
+        let chkboxEl = row.querySelector('td input[type="checkbox"]');
+        let currentStatus = row.dataset.status;
+        let newStatus = '';
+
+        let editable = row.dataset.editable === 'true';
+        if (!editable) {
+            alert('이 계정은 추가할 수 없습니다.');
+            return;
+        }
+
+        if (!chkboxEl.checked) {
+            if (currentStatus === 'U') {
+                newStatus = 'UC'; // 신규 등록
+            } else if (currentStatus === 'CU') {
+                newStatus = 'C';  // 상태 복원
+            }
+            chkboxEl.checked = true;
+            row.classList.add('displayed');
+            row.dataset.status = newStatus;
+
+            let newSpan = document.createElement('span');
+            newSpan.classList.add('tag', 'label');
+            
+            // 권한별 색상 클래스 추가
+            const authClass = getAuthClass(row.dataset.authStatus);
+            newSpan.classList.add('tag-' + authClass);
+            
+            let accountCode = row.dataset.id || row.dataset.uc;
+            let name = row.dataset.name || row.querySelector('td:nth-child(2)').textContent;
+            newSpan.setAttribute('data-uc', accountCode);
+            newSpan.setAttribute('data-name', name); // 정렬을 위한 데이터 속성 추가
+
+            let innerSpan = document.createElement('span');
+            innerSpan.textContent = name;
+
+            let innerSpan2 = document.createElement('span');
+            let staffNumber = row.dataset.staffId || row.querySelector('td:nth-child(3)').textContent;
+            innerSpan2.textContent = "(" + staffNumber + ")";
+
+            let aEl = document.createElement('a');
+            aEl.href = 'javascript:void(0)';
+            const svgColor = getAuthColor(row.dataset.authStatus);
+            aEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+            viewBox="0 0 24 24" fill="none" stroke="${svgColor}" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>`;
+
+            newSpan.appendChild(innerSpan);
+            newSpan.appendChild(innerSpan2);
+            newSpan.appendChild(aEl);
+            document.getElementById('assignedMembers').appendChild(newSpan);
+
+            // 태그 추가 후 정렬
+            sortTagsByName();
+
+            aEl.addEventListener('click', function () {
+                removeTag(newSpan, row);
+            });
+
+            document.querySelector('#addedCode').value = '';
+        } else {
+            alert('이미 등록된 조사원입니다.');
+        }
+    }
+
+    function showSelectionModal(matchingRows) {
+        let modal = document.createElement('div');
+        modal.id = 'fastRegistModal';
+        modal.style.position = 'fixed';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.width = '100%';
+        modal.style.height = '100%';
+        modal.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+        modal.style.display = 'flex';
+        modal.style.alignItems = 'center';
+        modal.style.justifyContent = 'center';
+        modal.style.zIndex = '9999';
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                document.body.removeChild(modal);
+            }
+        });
+
+        let modalContent = document.createElement('div');
+        modalContent.style.backgroundColor = '#fff';
+        modalContent.style.padding = '20px';
+        modalContent.style.borderRadius = '5px';
+        modalContent.style.maxHeight = '80%';
+        modalContent.style.overflowY = 'auto';
+        modalContent.style.minWidth = '400px';
+
+        let title = document.createElement('h4');
+        title.textContent = '등록할 조사원 선택';
+        modalContent.appendChild(title);
+
+        let table = document.createElement('table');
+        table.style.width = '100%';
+        table.style.borderCollapse = 'collapse';
+
+        let thead = document.createElement('thead');
+        let headerRow = document.createElement('tr');
+
+        let thSelect = document.createElement('th');
+        let selectAllCheckbox = document.createElement('input');
+        selectAllCheckbox.type = 'checkbox';
+        thSelect.appendChild(selectAllCheckbox);
+        thSelect.appendChild(document.createTextNode(" 선택"));
+        headerRow.appendChild(thSelect);
+
+        let thName = document.createElement('th');
+        thName.textContent = '조사원이름';
+        headerRow.appendChild(thName);
+
+        let thCode = document.createElement('th');
+        thCode.textContent = '계정코드';
+        headerRow.appendChild(thCode);
+
+        let thStaff = document.createElement('th');
+        thStaff.textContent = '조사원ID';
+        headerRow.appendChild(thStaff);
+
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+
+        let tbody = document.createElement('tbody');
+
+        matchingRows.forEach(row => {
+            let modalRow = document.createElement('tr');
+            modalRow.style.borderBottom = '1px solid #ccc';
+            modalRow.style.cursor = 'pointer';
+
+            let tdCheckbox = document.createElement('td');
+            let checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+
+            let mainChkbox = row.querySelector('td input[type="checkbox"]');
+            if (mainChkbox && mainChkbox.checked) {
+                checkbox.disabled = true;
+                modalRow.style.backgroundColor = '#eee';
+            }
+            tdCheckbox.appendChild(checkbox);
+            modalRow.appendChild(tdCheckbox);
+
+            let tdName = document.createElement('td');
+            let name = row.dataset.name || row.dataset.un || '';
+            tdName.textContent = name;
+            modalRow.appendChild(tdName);
+
+            let tdCode = document.createElement('td');
+            let code = row.dataset.id || row.dataset.uc || '';
+            tdCode.textContent = code;
+            modalRow.appendChild(tdCode);
+
+            let tdStaff = document.createElement('td');
+            let staff = row.dataset.staffId || (row.querySelector('td:nth-child(4)') ? row.querySelector('td:nth-child(4)').textContent : '');
+            tdStaff.textContent = staff;
+            modalRow.appendChild(tdStaff);
+
+            modalRow.rowRef = row;
+            tbody.appendChild(modalRow);
+        });
+        table.appendChild(tbody);
+        modalContent.appendChild(table);
+
+        selectAllCheckbox.addEventListener('change', function() {
+            tbody.querySelectorAll('tr').forEach(modalRow => {
+                let cb = modalRow.querySelector('input[type="checkbox"]');
+                if (cb && !cb.disabled) {
+                    cb.checked = selectAllCheckbox.checked;
+                }
+            });
+        });
+
+        let registerBtn = document.createElement('button');
+        registerBtn.textContent = '등록';
+        registerBtn.style.marginTop = '10px';
+        registerBtn.addEventListener('click', () => {
+            let selectedRows = [];
+            tbody.querySelectorAll('tr').forEach(modalRow => {
+                let cb = modalRow.querySelector('input[type="checkbox"]');
+                if (cb && cb.checked && !cb.disabled) {
+                    selectedRows.push(modalRow.rowRef);
+                }
+            });
+            if (selectedRows.length === 0) {
+                alert('등록할 조사를 선택해주세요.');
+                return;
+            }
+            selectedRows.forEach(row => {
+                processSelectedRow(row);
+            });
+            document.body.removeChild(modal);
+        });
+        modalContent.appendChild(registerBtn);
+
+        let cancelBtn = document.createElement('button');
+        cancelBtn.textContent = '취소';
+        cancelBtn.style.marginTop = '10px';
+        cancelBtn.style.marginLeft = '10px';
+        cancelBtn.addEventListener('click', () => {
+            document.body.removeChild(modal);
+        });
+        modalContent.appendChild(cancelBtn);
+
+        modal.appendChild(modalContent);
+        document.body.appendChild(modal);
+    }
+
+    // 저장 성공 결과 모달
+    function showSaveResultModal(result) {
+        let modal = document.createElement('div');
+        modal.style.position = 'fixed';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.width = '100%';
+        modal.style.height = '100%';
+        modal.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+        modal.style.display = 'flex';
+        modal.style.alignItems = 'center';
+        modal.style.justifyContent = 'center';
+        modal.style.zIndex = '9999';
+
+        let modalContent = document.createElement('div');
+        modalContent.style.backgroundColor = '#fff';
+        modalContent.style.padding = '30px';
+        modalContent.style.borderRadius = '8px';
+        modalContent.style.textAlign = 'center';
+        modalContent.style.minWidth = '400px';
+        modalContent.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+
+        let title = document.createElement('h4');
+        title.textContent = '저장이 완료되었습니다';
+        title.style.marginBottom = '20px';
+        title.style.color = '#28a745';
+        modalContent.appendChild(title);
+
+        // 결과 요약
+        let summary = document.createElement('div');
+        summary.style.marginBottom = '20px';
+        summary.style.textAlign = 'left';
+        summary.style.backgroundColor = '#f8f9fa';
+        summary.style.padding = '15px';
+        summary.style.borderRadius = '5px';
+
+        if (result.successCount > 0) {
+            let successText = document.createElement('p');
+            successText.textContent = `✓ 성공: ${result.successCount}건`;
+            successText.style.color = '#28a745';
+            successText.style.margin = '5px 0';
+            summary.appendChild(successText);
+        }
+
+        if (result.skipCount > 0) {
+            let skipText = document.createElement('p');
+            skipText.textContent = `⚠ 스킵: ${result.skipCount}건 (발송 이력 있음)`;
+            skipText.style.color = '#ffc107';
+            skipText.style.margin = '5px 0';
+            summary.appendChild(skipText);
+        }
+
+        if (result.failCount > 0) {
+            let failText = document.createElement('p');
+            failText.textContent = `✗ 실패: ${result.failCount}건`;
+            failText.style.color = '#dc3545';
+            failText.style.margin = '5px 0';
+            summary.appendChild(failText);
+        }
+
+        modalContent.appendChild(summary);
+
+        let confirmButton = document.createElement('button');
+        confirmButton.textContent = '확인';
+        confirmButton.style.backgroundColor = '#007bff';
+        confirmButton.style.color = 'white';
+        confirmButton.style.border = 'none';
+        confirmButton.style.padding = '10px 25px';
+        confirmButton.style.borderRadius = '5px';
+        confirmButton.style.cursor = 'pointer';
+        confirmButton.style.fontSize = '14px';
+
+        confirmButton.addEventListener('click', function() {
+            document.body.removeChild(modal);
+            if (window.opener) {
+                window.opener.location.reload();
+            }
+            window.close();
+        });
+
+        modalContent.appendChild(confirmButton);
+        modal.appendChild(modalContent);
+        document.body.appendChild(modal);
+    }
+
+    // 변경사항 없음 모달
+    function showNoChangesModal() {
+        let modal = document.createElement('div');
+        modal.style.position = 'fixed';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.width = '100%';
+        modal.style.height = '100%';
+        modal.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+        modal.style.display = 'flex';
+        modal.style.alignItems = 'center';
+        modal.style.justifyContent = 'center';
+        modal.style.zIndex = '9999';
+
+        let modalContent = document.createElement('div');
+        modalContent.style.backgroundColor = '#fff';
+        modalContent.style.padding = '30px';
+        modalContent.style.borderRadius = '8px';
+        modalContent.style.textAlign = 'center';
+        modalContent.style.minWidth = '300px';
+        modalContent.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+
+        let title = document.createElement('h4');
+        title.textContent = '변경사항이 없습니다';
+        title.style.marginBottom = '20px';
+        title.style.color = '#6c757d';
+        modalContent.appendChild(title);
+
+        let message = document.createElement('p');
+        message.textContent = '저장할 내용이 없습니다.';
+        message.style.marginBottom = '20px';
+        modalContent.appendChild(message);
+
+        let confirmButton = document.createElement('button');
+        confirmButton.textContent = '확인';
+        confirmButton.style.backgroundColor = '#6c757d';
+        confirmButton.style.color = 'white';
+        confirmButton.style.border = 'none';
+        confirmButton.style.padding = '10px 25px';
+        confirmButton.style.borderRadius = '5px';
+        confirmButton.style.cursor = 'pointer';
+        confirmButton.style.fontSize = '14px';
+
+        confirmButton.addEventListener('click', function() {
+            document.body.removeChild(modal);
+        });
+
+        modalContent.appendChild(confirmButton);
+        modal.appendChild(modalContent);
+        document.body.appendChild(modal);
+    }
+
+    // 오류 모달
+    function showErrorModal(errorMessage) {
+        let modal = document.createElement('div');
+        modal.style.position = 'fixed';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.width = '100%';
+        modal.style.height = '100%';
+        modal.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+        modal.style.display = 'flex';
+        modal.style.alignItems = 'center';
+        modal.style.justifyContent = 'center';
+        modal.style.zIndex = '9999';
+
+        let modalContent = document.createElement('div');
+        modalContent.style.backgroundColor = '#fff';
+        modalContent.style.padding = '30px';
+        modalContent.style.borderRadius = '8px';
+        modalContent.style.textAlign = 'center';
+        modalContent.style.minWidth = '400px';
+        modalContent.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+
+        let title = document.createElement('h4');
+        title.textContent = '오류가 발생했습니다';
+        title.style.marginBottom = '20px';
+        title.style.color = '#dc3545';
+        modalContent.appendChild(title);
+
+        let message = document.createElement('p');
+        message.textContent = errorMessage;
+        message.style.marginBottom = '20px';
+        message.style.color = '#6c757d';
+        modalContent.appendChild(message);
+
+        let confirmButton = document.createElement('button');
+        confirmButton.textContent = '확인';
+        confirmButton.style.backgroundColor = '#dc3545';
+        confirmButton.style.color = 'white';
+        confirmButton.style.border = 'none';
+        confirmButton.style.padding = '10px 25px';
+        confirmButton.style.borderRadius = '5px';
+        confirmButton.style.cursor = 'pointer';
+        confirmButton.style.fontSize = '14px';
+
+        confirmButton.addEventListener('click', function() {
+            document.body.removeChild(modal);
+        });
+
+        modalContent.appendChild(confirmButton);
+        modal.appendChild(modalContent);
+        document.body.appendChild(modal);
+    }
+
+    function handleKeyUp(evt, el) {
+        if (evt.key === 'Enter') {
+            fastRegist(el);
+        }
+    }
+
+    async function regMembers(eventSeq) {
+        let membersWithProducts = [];
+
+        const rows = document.querySelectorAll("#memberListBody tr");
+        rows.forEach((row) => {
+            const status = row.getAttribute("data-status");
+            if (status === "CU" || status === "UC") {
+                const memberSeq = row.getAttribute("data-member-seq");
+                const staffId = row.getAttribute("data-staff-id");
+                const productInfo = row.getAttribute("data-product-info");
+                
+                if (memberSeq) {
+                    // 상품 정보가 있는 경우
+                    if (productInfo) {
+                        try {
+                            const products = JSON.parse(productInfo);
+                            membersWithProducts.push({
+                                memberSeq: parseInt(memberSeq),
+                                staffId: staffId || memberSeq,
+                                products: products,
+                                status: status
+                            });
+                        } catch (e) {
+                            console.error('Failed to parse product info:', e);
+                        }
+                    } else {
+                        // 상품 정보가 없는 경우도 등록 (빠른 등록 등으로 추가된 경우)
+                        membersWithProducts.push({
+                            memberSeq: parseInt(memberSeq),
+                            staffId: staffId || memberSeq,
+                            products: [],
+                            status: status
+                        });
+                    }
+                }
+            }
+        });
+
+        if (membersWithProducts.length === 0) {
+            alert('변경된 상태가 없습니다.');
+            return;
+        }
+
+        try {
+            let successCount = 0; // 계정별 성공 카운트
+            let failCount = 0;    // 계정별 실패 카운트
+            let skipCount = 0;    // 계정별 스킵 카운트
+            let failureMessages = [];
+            let skipMessages = [];
+
+            // 수량 초과 정보를 수집할 배열
+            let allQuantityExceededItems = [];
+            
+            // 각 조사원별로 처리 (계정별 카운트)
+            for (const member of membersWithProducts) {
+                let memberSuccess = true; // 이 조사원의 전체 처리 성공 여부
+                let memberSkipped = false; // 이 조사원이 스킵되었는지 여부
+                let memberMessages = [];  // 이 조사원의 오류 메시지들
+                if (member.products.length === 0) {
+                    // 상품 정보가 없는 경우 (빠른 등록 등)
+                    try {
+                        const memberData = {
+                            memberSeq: member.memberSeq,
+                            status: member.status
+                        };
+
+                        const response = await fetch('/api/bridevtmem/create', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                eventSeq: eventSeq,
+                                memberList: [memberData],
+                            }),
+                        });
+
+                        if (response.ok) {
+                            const data = await response.json();
+                            // 수량 초과 정보가 있으면 수집
+                            if (data.quantityExceededItems && data.quantityExceededItems.length > 0) {
+                                allQuantityExceededItems.push(...data.quantityExceededItems);
+                            }
+                        } else {
+                            let data = null;
+                            try {
+                                data = await response.json();
+                            } catch (e) {
+                                console.error('응답 파싱 오류:', e);
+                            }
+                            memberSuccess = false;
+                            memberMessages.push(`${data?.msg || '서버 오류 (응답 없음)'}`);
+                        }
+                    } catch (error) {
+                        memberSuccess = false;
+                        memberMessages.push(`${error.message}`);
+                    }
+                } else {
+                    // 상품 정보가 있는 경우
+                    for (const product of member.products) {
+                        try {
+                            // 상품 코드로 상품 SEQ를 찾기
+                            const productSeq = await getProductSeqByCode(eventSeq, product.code);
+                            
+                            if (productSeq) {
+                                const memberData = {
+                                    memberSeq: member.memberSeq,
+                                    status: member.status,
+                                    productSeq: productSeq,
+                                    memberProductAmount: product.amount
+                                };
+
+
+                                const response = await fetch('/api/bridevtmem/create', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({
+                                        eventSeq: eventSeq,
+                                        memberList: [memberData],
+                                    }),
+                                });
+
+                                if (response.ok) {
+                                    const data = await response.json();
+                                    // 수량 초과 정보가 있으면 수집
+                                    if (data.quantityExceededItems && data.quantityExceededItems.length > 0) {
+                                        allQuantityExceededItems.push(...data.quantityExceededItems);
+                                        // 발송 이력으로 스킵된 항목이 있으면 이 조사원은 스킵 처리
+                                        const hasSkippedItems = data.quantityExceededItems.some(item => 
+                                            item.includes('발송 이력으로 스킵'));
+                                        if (hasSkippedItems) {
+                                            memberSkipped = true;
+                                            memberMessages.push(`발송 이력으로 인해 업데이트되지 않음`);
+                                        }
+                                    }
+                                } else {
+                                    let data = null;
+                                    try {
+                                        data = await response.json();
+                                    } catch (e) {
+                                        console.error('응답 파싱 오류:', e);
+                                    }
+                                    memberSuccess = false;
+                                    memberMessages.push(`${product.code} (수량: ${product.amount}): ${data?.msg || '서버 오류 (응답 없음)'}`);
+                                }
+                            } else {
+                                memberSuccess = false;
+                                memberMessages.push(`상품 코드 ${product.code}를 찾을 수 없습니다.`);
+                            }
+                        } catch (error) {
+                            memberSuccess = false;
+                            memberMessages.push(`${product.code}: ${error.message}`);
+                        }
+                    }
+                }
+                
+                // 조사원별 결과 판정
+                if (memberSkipped) {
+                    skipCount++;
+                    // 스킵된 조사원의 메시지 (중복 제거)
+                    const uniqueMessages = [...new Set(memberMessages)];
+                    if (uniqueMessages.length > 0) {
+                        skipMessages.push(`${member.staffId}: ${uniqueMessages.join(', ')}`);
+                    }
+                } else if (memberSuccess) {
+                    successCount++;
+                } else {
+                    failCount++;
+                    // 이 조사원의 모든 오류 메시지를 하나로 합침
+                    if (memberMessages.length > 0) {
+                        failureMessages.push(`${member.staffId}: ${memberMessages.join(', ')}`);
+                    }
+                }
+            }
+
+            // 결과 표시
+            let message = `처리 완료\n성공: ${successCount}건`;
+            
+            if (skipCount > 0) {
+                message += `\n스킵: ${skipCount}건`;
+                if (skipMessages.length > 0) {
+                    message += `\n\n스킵 상세:\n${skipMessages.slice(0, 5).join('\n')}`;
+                    if (skipMessages.length > 5) {
+                        message += `\n... 외 ${skipMessages.length - 5}건`;
+                    }
+                }
+            }
+            
+            if (failCount > 0) {
+                message += `\n실패: ${failCount}건`;
+                if (failureMessages.length > 0) {
+                    message += `\n\n실패 상세:\n${failureMessages.slice(0, 5).join('\n')}`;
+                    if (failureMessages.length > 5) {
+                        message += `\n... 외 ${failureMessages.length - 5}건`;
+                    }
+                }
+            }
+            
+            // 결과 정보를 반환 (두 번째 모달 대신)
+            return {
+                successCount,
+                failCount, 
+                skipCount,
+                failureMessages,
+                skipMessages,
+                quantityExceededItems: allQuantityExceededItems
+            };
+
+        } catch (error) {
+            console.error('Error:', error);
+            alert(error.message);
+        }
+    }
+
+    // 상품 코드로 상품 SEQ를 찾는 함수
+    async function getProductSeqByCode(eventSeq, productCode) {
+        try {
+            const response = await fetch(`/api/admin/data/popup_prj_reg_goods?seq=${eventSeq}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                if (data.prdtList && Array.isArray(data.prdtList)) {
+                    const product = data.prdtList.find(p => p.resGoodsId === productCode && p.status === 'C');
+                    return product ? product.seq : null;
+                }
+            }
+            return null;
+        } catch (error) {
+            console.error('Error fetching product info:', error);
+            return null;
+        }
+    }
+
+
+    function handleExcelUpload() {
+        const fileInput = document.getElementById('excelInput');
+        const file = fileInput.files[0];
+        if (!file) {
+            alert('엑셀 파일을 선택해주세요.');
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const firstSheetName = workbook.SheetNames[0];
+            const worksheet = workbook.Sheets[firstSheetName];
+            const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+            if (jsonData.length < 2) {
+                alert("엑셀 파일에 데이터가 충분하지 않습니다.");
+                return;
+            }
+
+            const header = jsonData[0];
+            
+            // 새로운 양식 형식 체크
+            const staffIdIndex = header.findIndex(h => h && h.includes("조사원ID"));
+            const productIndices = [];
+            for (let i = 1; i <= 4; i++) {
+                const codeIndex = header.findIndex(h => h && h.includes(`품목${i}`) && h.includes("코드"));
+                const amountIndex = header.findIndex(h => h && h.includes(`품목${i}`) && h.includes("수량"));
+                if (codeIndex !== -1 && amountIndex !== -1) {
+                    productIndices.push({ codeIndex, amountIndex });
+                }
+            }
+
+            const invalidAccounts = [];
+            const processedStaffs = new Set(); // 중복 체크용
+
+            // 새로운 양식 처리
+            jsonData.slice(1).forEach((row, rowIndex) => {
+                const staffId = row[staffIdIndex] ? String(row[staffIdIndex]).trim() : "";
+
+                if (!staffId) {
+                    return; // 빈 행 스킵
+                }
+
+                // 중복 체크
+                if (processedStaffs.has(staffId)) {
+                    invalidAccounts.push(`행 ${rowIndex + 2}: ${staffId} - 중복된 조사원ID입니다`);
+                    return;
+                }
+                processedStaffs.add(staffId);
+
+                // 조사원 찾기 (staffId로만 검색)
+                const matchingRow = Array.from(document.querySelectorAll("#memberListBody tr"))
+                    .find(tr => {
+                        if (!tr.dataset.staffId) return false;
+                        const rowStaff = tr.dataset.staffId.trim();
+                        return rowStaff === staffId;
+                    });
+
+                if (matchingRow) {
+                    // 이미 등록된 조사원인지 확인
+                    const checkbox = matchingRow.querySelector('td input[type="checkbox"]');
+                    // 이미 등록된 조사원도 백엔드에서 발송 이력을 확인한 후 업데이트 처리하도록 함
+                    console.log(`DEBUG: 조사원 ${staffId} 처리 - 기존 등록 여부: ${checkbox && checkbox.checked}`);
+                    // 체크박스 상태와 관계없이 상품 정보가 있으면 처리
+                    
+                    // 상품 정보 수집
+                    const products = [];
+                    productIndices.forEach((indices, idx) => {
+                        const code = row[indices.codeIndex] ? String(row[indices.codeIndex]).trim() : "";
+                        const amount = row[indices.amountIndex] ? parseInt(row[indices.amountIndex]) : 0;
+
+                        if (code && amount > 0) {
+                            products.push({ code, amount });
+                        }
+                    });
+
+                    if (products.length > 0) {
+                        // 상품 정보를 JSON 문자열로 저장
+                        matchingRow.dataset.productInfo = JSON.stringify(products);
+
+                        // 기존 조사원도 업데이트 대상이 되도록 상태 변경
+                        if (checkbox && checkbox.checked) {
+                            // 이미 등록된 조사원은 UC 상태로 변경 (기존->업데이트)
+                            matchingRow.dataset.status = "UC";
+                            console.log(`DEBUG: 기존 조사원 ${staffId} 상태를 UC로 변경`);
+                        } else if (checkbox && !checkbox.checked) {
+                            // 체크되지 않은 조사원은 기존 로직 사용
+                            processSelectedRow(matchingRow);
+                        }
+                    } else {
+                        invalidAccounts.push(`행 ${rowIndex + 2}: ${staffId} - 유효한 상품 정보가 없습니다`);
+                    }
+                } else {
+                    invalidAccounts.push(`행 ${rowIndex + 2}: ${staffId} - 존재하지 않는 조사원입니다`);
+                }
+            });
+
+            // 처리된 계정과 처리되지 않은 계정 구분
+            const processedCount = processedStaffs.size - invalidAccounts.length;
+            
+            if (processedCount > 0) {
+                setTimeout(async () => {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const eventSeq = urlParams.get('eventSeq');
+                    const results = await regMembers(eventSeq);
+                    
+                    // 결과 모달 표시 - 업데이트된 정보 포함
+                    showEnhancedExcelResultModal(processedCount, invalidAccounts, results);
+                }, 500);
+            } else {
+                // 처리된 계정이 없는 경우 바로 결과 모달 표시
+                showEnhancedExcelResultModal(processedCount, invalidAccounts, null);
+            }
+            
+            // 파일 입력 초기화 및 라벨 복원
+            fileInput.value = "";
+            const fileLabel = document.querySelector('label[for="excelInput"]');
+            fileLabel.textContent = '파일을 업로드해주세요';
+            fileLabel.style.color = '';
+        };
+
+        reader.onerror = function(error) {
+            console.error("엑셀 파일 읽기 오류:", error);
+            alert("엑셀 파일을 읽는 도중 오류가 발생했습니다.");
+        };
+
+        reader.readAsArrayBuffer(file);
+    }
+
+    // 조사원 등록 처리 결과를 보여주는 모달
+    function showProcessResultModal(successCount, failCount, failureMessages, quantityExceededItems) {
+        let modal = document.createElement('div');
+        modal.id = 'processResultModal';
+        modal.style.position = 'fixed';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.width = '100%';
+        modal.style.height = '100%';
+        modal.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+        modal.style.display = 'flex';
+        modal.style.alignItems = 'center';
+        modal.style.justifyContent = 'center';
+        modal.style.zIndex = '9999';
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                document.body.removeChild(modal);
+                
+                // 부모 창 새로고침 후 팝업 닫기
+                if (window.opener) {
+                    window.opener.location.reload();
+                }
+                window.close();
+            }
+        });
+
+        let modalContent = document.createElement('div');
+        modalContent.style.backgroundColor = '#fff';
+        modalContent.style.padding = '25px';
+        modalContent.style.borderRadius = '8px';
+        modalContent.style.maxHeight = '70%';
+        modalContent.style.overflowY = 'auto';
+        modalContent.style.minWidth = '400px';
+        modalContent.style.maxWidth = '600px';
+        modalContent.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+
+        let title = document.createElement('h4');
+        title.textContent = '조사원 등록 처리 완료';
+        title.style.marginBottom = '20px';
+        title.style.color = '#333';
+        title.style.borderBottom = '2px solid #f0f0f0';
+        title.style.paddingBottom = '10px';
+        modalContent.appendChild(title);
+
+        // 처리 결과 요약
+        let summary = document.createElement('div');
+        summary.style.marginBottom = '20px';
+        summary.style.padding = '15px';
+        summary.style.backgroundColor = '#f8f9fa';
+        summary.style.borderRadius = '5px';
+        summary.style.borderLeft = successCount > 0 ? '4px solid #28a745' : '4px solid #dc3545';
+        
+        let summaryText = document.createElement('p');
+        summaryText.style.margin = '0';
+        summaryText.style.fontWeight = 'bold';
+        summaryText.style.color = '#333';
+        summaryText.innerHTML = `성공: <span style="color: #28a745;">${successCount}건</span>`;
+        summary.appendChild(summaryText);
+
+        if (failCount > 0) {
+            let failText = document.createElement('p');
+            failText.style.margin = '5px 0 0 0';
+            failText.style.fontWeight = 'bold';
+            failText.style.color = '#333';
+            failText.innerHTML = `실패: <span style="color: #dc3545;">${failCount}건</span>`;
+            summary.appendChild(failText);
+        }
+
+        modalContent.appendChild(summary);
+
+        // 실패 상세 내용
+        if (failCount > 0 && failureMessages && failureMessages.length > 0) {
+            let failureSection = document.createElement('div');
+            failureSection.style.marginBottom = '20px';
+
+            let failureTitle = document.createElement('h5');
+            failureTitle.textContent = '실패 상세';
+            failureTitle.style.color = '#dc3545';
+            failureTitle.style.marginBottom = '10px';
+            failureSection.appendChild(failureTitle);
+
+            let failureList = document.createElement('div');
+            failureList.style.backgroundColor = '#fff5f5';
+            failureList.style.border = '1px solid #fed7d7';
+            failureList.style.borderRadius = '5px';
+            failureList.style.padding = '10px';
+            failureList.style.maxHeight = '200px';
+            failureList.style.overflowY = 'auto';
+
+            failureMessages.slice(0, 10).forEach(message => {
+                let failureItem = document.createElement('p');
+                failureItem.textContent = message;
+                failureItem.style.margin = '5px 0';
+                failureItem.style.fontSize = '14px';
+                failureItem.style.color = '#c53030';
+                failureList.appendChild(failureItem);
+            });
+
+            if (failureMessages.length > 10) {
+                let moreItem = document.createElement('p');
+                moreItem.textContent = `... 외 ${failureMessages.length - 10}건`;
+                moreItem.style.margin = '5px 0';
+                moreItem.style.fontSize = '14px';
+                moreItem.style.color = '#999';
+                moreItem.style.fontStyle = 'italic';
+                failureList.appendChild(moreItem);
+            }
+
+            failureSection.appendChild(failureList);
+            modalContent.appendChild(failureSection);
+        }
+
+        // 수량 초과 정보 섹션
+        if (quantityExceededItems && quantityExceededItems.length > 0) {
+            let exceedSection = document.createElement('div');
+            exceedSection.style.marginBottom = '20px';
+
+            let exceedTitle = document.createElement('h5');
+            exceedTitle.textContent = '프로젝트에 배정된 수량 초과로 0으로 설정된 항목이 있습니다.';
+            exceedTitle.style.color = '#f57c00';
+            exceedTitle.style.marginBottom = '10px';
+            exceedSection.appendChild(exceedTitle);
+
+            let exceedList = document.createElement('div');
+            exceedList.style.backgroundColor = '#fff8e1';
+            exceedList.style.border = '1px solid #ffcc02';
+            exceedList.style.borderRadius = '5px';
+            exceedList.style.padding = '10px';
+            exceedList.style.maxHeight = '200px';
+            exceedList.style.overflowY = 'auto';
+
+            quantityExceededItems.slice(0, 10).forEach(item => {
+                let exceedItem = document.createElement('p');
+                exceedItem.textContent = item;
+                exceedItem.style.margin = '5px 0';
+                exceedItem.style.fontSize = '14px';
+                exceedItem.style.color = '#e65100';
+                exceedList.appendChild(exceedItem);
+            });
+
+            if (quantityExceededItems.length > 10) {
+                let moreItem = document.createElement('p');
+                moreItem.textContent = `... 외 ${quantityExceededItems.length - 10}건`;
+                moreItem.style.margin = '5px 0';
+                moreItem.style.fontSize = '14px';
+                moreItem.style.color = '#999';
+                moreItem.style.fontStyle = 'italic';
+                exceedList.appendChild(moreItem);
+            }
+
+            exceedSection.appendChild(exceedList);
+            modalContent.appendChild(exceedSection);
+        }
+
+        // 확인 버튼
+        let buttonContainer = document.createElement('div');
+        buttonContainer.style.textAlign = 'center';
+        buttonContainer.style.marginTop = '20px';
+
+        let closeButton = document.createElement('button');
+        closeButton.textContent = '확인';
+        closeButton.style.backgroundColor = '#007bff';
+        closeButton.style.color = 'white';
+        closeButton.style.border = 'none';
+        closeButton.style.padding = '10px 25px';
+        closeButton.style.borderRadius = '5px';
+        closeButton.style.cursor = 'pointer';
+        closeButton.style.fontSize = '14px';
+
+        closeButton.addEventListener('click', function() {
+            document.body.removeChild(modal);
+            
+            // 부모 창 새로고침 후 팝업 닫기
+            if (window.opener) {
+                window.opener.location.reload();
+            }
+            window.close();
+        });
+
+        closeButton.addEventListener('mouseenter', function() {
+            this.style.backgroundColor = '#0056b3';
+        });
+
+        closeButton.addEventListener('mouseleave', function() {
+            this.style.backgroundColor = '#007bff';
+        });
+
+        buttonContainer.appendChild(closeButton);
+        modalContent.appendChild(buttonContainer);
+
+        modal.appendChild(modalContent);
+        document.body.appendChild(modal);
+    }
+
+    // 통합된 엑셀 처리 결과를 보여주는 모달
+    function showEnhancedExcelResultModal(processedCount, invalidAccounts, results) {
+        let modal = document.createElement('div');
+        modal.id = 'excelResultModal';
+        modal.style.position = 'fixed';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.width = '100%';
+        modal.style.height = '100%';
+        modal.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+        modal.style.display = 'flex';
+        modal.style.alignItems = 'center';
+        modal.style.justifyContent = 'center';
+        modal.style.zIndex = '9999';
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                document.body.removeChild(modal);
+            }
+        });
+
+        let modalContent = document.createElement('div');
+        modalContent.style.backgroundColor = '#fff';
+        modalContent.style.padding = '25px';
+        modalContent.style.borderRadius = '8px';
+        modalContent.style.maxHeight = '70%';
+        modalContent.style.overflowY = 'auto';
+        modalContent.style.minWidth = '500px';
+        modalContent.style.maxWidth = '700px';
+        modalContent.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+
+        let title = document.createElement('h4');
+        title.textContent = '엑셀 파일 처리 완료';
+        title.style.marginBottom = '20px';
+        title.style.color = '#333';
+        title.style.borderBottom = '2px solid #f0f0f0';
+        title.style.paddingBottom = '10px';
+        modalContent.appendChild(title);
+
+        // 처리 결과 요약
+        let summary = document.createElement('div');
+        summary.style.marginBottom = '20px';
+        summary.style.padding = '15px';
+        summary.style.backgroundColor = '#f8f9fa';
+        summary.style.borderRadius = '5px';
+        summary.style.borderLeft = '4px solid #28a745';
+        
+        // 처리 결과 상세 표시
+        if (results) {
+            // 백엔드 처리 결과가 있는 경우
+            const actualSuccessCount = results.successCount || 0;
+            const skippedCount = results.skipCount || 0;
+            const failedCount = results.failCount || 0;
+            
+            if (actualSuccessCount > 0) {
+                let successText = document.createElement('p');
+                successText.style.margin = '0';
+                successText.style.fontWeight = 'bold';
+                successText.style.color = '#28a745';
+                successText.innerHTML = `✓ 업데이트 성공: <span style="color: #28a745;">${actualSuccessCount}건</span>`;
+                summary.appendChild(successText);
+            }
+            
+            if (skippedCount > 0) {
+                let skipText = document.createElement('p');
+                skipText.style.margin = '5px 0 0 0';
+                skipText.style.fontWeight = 'bold';
+                skipText.style.color = '#ffc107';
+                skipText.innerHTML = `⚠ 발송 이력으로 스킵: <span style="color: #ffc107;">${skippedCount}건</span>`;
+                summary.appendChild(skipText);
+            }
+            
+            if (failedCount > 0) {
+                let failText = document.createElement('p');
+                failText.style.margin = '5px 0 0 0';
+                failText.style.fontWeight = 'bold';
+                failText.style.color = '#dc3545';
+                failText.innerHTML = `✗ 처리 실패: <span style="color: #dc3545;">${failedCount}건</span>`;
+                summary.appendChild(failText);
+            }
+        } else {
+            // 백엔드 처리 결과가 없는 경우 (기존 방식)
+            let summaryText = document.createElement('p');
+            summaryText.style.margin = '0';
+            summaryText.style.fontWeight = 'bold';
+            summaryText.style.color = '#333';
+            summaryText.innerHTML = `엑셀 파일에서 <span style="color: #28a745;">${processedCount}건</span> 읽기 완료`;
+            summary.appendChild(summaryText);
+        }
+
+        if (invalidAccounts.length > 0) {
+            let failText = document.createElement('p');
+            failText.style.margin = '5px 0 0 0';
+            failText.style.color = '#dc3545';
+            failText.innerHTML = `엑셀 파일 오류: <span style="color: #dc3545;">${invalidAccounts.length}건</span>`;
+            summary.appendChild(failText);
+        }
+
+        modalContent.appendChild(summary);
+
+        // 처리 실패 항목이 있는 경우 상세 표시
+        if (invalidAccounts.length > 0) {
+            let failSection = document.createElement('div');
+            failSection.style.marginBottom = '20px';
+            
+            let failTitle = document.createElement('h5');
+            failTitle.textContent = '처리되지 않은 항목들:';
+            failTitle.style.color = '#dc3545';
+            failTitle.style.marginBottom = '10px';
+            failSection.appendChild(failTitle);
+
+            let failList = document.createElement('ul');
+            failList.style.maxHeight = '200px';
+            failList.style.overflowY = 'auto';
+            failList.style.backgroundColor = '#fff5f5';
+            failList.style.border = '1px solid #fecaca';
+            failList.style.borderRadius = '5px';
+            failList.style.padding = '10px';
+            failList.style.margin = '0';
+
+            invalidAccounts.forEach(account => {
+                let listItem = document.createElement('li');
+                listItem.textContent = account;
+                listItem.style.marginBottom = '5px';
+                listItem.style.color = '#721c24';
+                failList.appendChild(listItem);
+            });
+
+            failSection.appendChild(failList);
+            modalContent.appendChild(failSection);
+        }
+        
+        // 스킵된 항목들 표시
+        if (results && results.skipMessages && results.skipMessages.length > 0) {
+            let skipSection = document.createElement('div');
+            skipSection.style.marginBottom = '20px';
+            
+            let skipTitle = document.createElement('h5');
+            skipTitle.textContent = '발송 이력으로 스킵된 조사원ID 내역:';
+            skipTitle.style.color = '#ffc107';
+            skipTitle.style.marginBottom = '10px';
+            skipSection.appendChild(skipTitle);
+
+            let skipList = document.createElement('ul');
+            skipList.style.maxHeight = '200px';
+            skipList.style.overflowY = 'auto';
+            skipList.style.backgroundColor = '#fffbf0';
+            skipList.style.border = '1px solid #fce5a6';
+            skipList.style.borderRadius = '5px';
+            skipList.style.padding = '10px';
+            skipList.style.margin = '0';
+
+            results.skipMessages.forEach(message => {
+                let listItem = document.createElement('li');
+                listItem.textContent = message;
+                listItem.style.marginBottom = '5px';
+                listItem.style.color = '#8a6d1b';
+                skipList.appendChild(listItem);
+            });
+
+            skipSection.appendChild(skipList);
+            modalContent.appendChild(skipSection);
+        }
+
+        // 백엔드에서 반환된 실패 항목들 표시
+        if (results && results.failureMessages && results.failureMessages.length > 0) {
+            let failSection = document.createElement('div');
+            failSection.style.marginBottom = '20px';
+            
+            let failTitle = document.createElement('h5');
+            failTitle.textContent = '처리 실패한 조사원ID 내역:';
+            failTitle.style.color = '#dc3545';
+            failTitle.style.marginBottom = '10px';
+            failSection.appendChild(failTitle);
+
+            let failList = document.createElement('ul');
+            failList.style.maxHeight = '200px';
+            failList.style.overflowY = 'auto';
+            failList.style.backgroundColor = '#fff5f5';
+            failList.style.border = '1px solid #fecaca';
+            failList.style.borderRadius = '5px';
+            failList.style.padding = '10px';
+            failList.style.margin = '0';
+
+            results.failureMessages.forEach(message => {
+                let listItem = document.createElement('li');
+                listItem.textContent = message;
+                listItem.style.marginBottom = '5px';
+                listItem.style.color = '#721c24';
+                failList.appendChild(listItem);
+            });
+
+            failSection.appendChild(failList);
+            modalContent.appendChild(failSection);
+        }
+
+        // 버튼
+        let buttonContainer = document.createElement('div');
+        buttonContainer.style.display = 'flex';
+        buttonContainer.style.justifyContent = 'center';
+        buttonContainer.style.marginTop = '20px';
+
+        let closeBtn = document.createElement('button');
+        closeBtn.textContent = '확인';
+        closeBtn.style.backgroundColor = '#007bff';
+        closeBtn.style.color = '#fff';
+        closeBtn.style.border = 'none';
+        closeBtn.style.padding = '10px 25px';
+        closeBtn.style.borderRadius = '5px';
+        closeBtn.style.cursor = 'pointer';
+        closeBtn.style.fontSize = '14px';
+        closeBtn.style.fontWeight = 'bold';
+        
+        closeBtn.addEventListener('click', () => {
+            document.body.removeChild(modal);
+            
+            // 부모 창 새로고침 후 팝업 닫기
+            if (window.opener) {
+                window.opener.location.reload();
+            }
+            window.close();
+        });
+        
+        closeBtn.addEventListener('mouseover', () => {
+            closeBtn.style.backgroundColor = '#0056b3';
+        });
+        
+        closeBtn.addEventListener('mouseout', () => {
+            closeBtn.style.backgroundColor = '#007bff';
+        });
+
+        buttonContainer.appendChild(closeBtn);
+        modalContent.appendChild(buttonContainer);
+        modal.appendChild(modalContent);
+        document.body.appendChild(modal);
+    }
+
+    async function downloadRegistrationExcelTemplate() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const eventSeq = urlParams.get('eventSeq');
+        
+        try {
+            // 이벤트에 등록된 상품 정보 가져오기
+            const response = await fetch(`/api/admin/data/popup_prj_reg_goods?seq=${encodeURIComponent(eventSeq)}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            
+            let productCodes = [];
+            if (response.ok) {
+                const data = await response.json();
+                // 등록된 상품들의 코드 추출 (최대 4개)
+                if (data.prdtList && Array.isArray(data.prdtList)) {
+                    // status가 'C'인 상품들만 필터링
+                    productCodes = data.prdtList
+                        .filter(product => product.status === 'C')
+                        .slice(0, 4)
+                        .map(product => product.resGoodsId || '');
+                }
+            }
+            
+            // 새로운 엑셀 템플릿 생성 (조사원ID, 품목1~4 코드/수량)
+            const workbook = XLSX.utils.book_new();
+            
+            // 헤더 생성
+            const headers = ['조사원ID'];
+            for (let i = 1; i <= 4; i++) {
+                headers.push(`품목${i} 코드`, `품목${i} 수량`);
+            }
+            
+            // 예시 데이터 생성
+            const exampleRow = [''];  // 조사원ID는 빈 값
+            productCodes.forEach((code, index) => {
+                exampleRow.push(code || '');  // 품목 코드
+                exampleRow.push('');  // 품목 수량은 빈 값
+            });
+            // 나머지 빈 컬럼 채우기
+            for (let i = productCodes.length; i < 4; i++) {
+                exampleRow.push('', '');
+            }
+            
+            const worksheet = XLSX.utils.aoa_to_sheet([
+                headers,
+                exampleRow
+            ]);
+            
+            // 컬럼 너비 설정
+          worksheet['!cols'] = [
+              {wch: 15},  // 조사원ID
+              {wch: 12}, {wch: 12},  // 품목1
+              {wch: 12}, {wch: 12},  // 품목2
+              {wch: 12}, {wch: 12},  // 품목3
+              {wch: 12}, {wch: 12}   // 품목4
+            ];
+            
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+            XLSX.writeFile(workbook, 'project_member_registration_template.xlsx');
+            
+        } catch (error) {
+            console.error('Error fetching product information:', error);
+            // 에러 발생 시 기본 템플릿 다운로드
+            const workbook = XLSX.utils.book_new();
+            const headers = ['조사원ID'];
+            for (let i = 1; i <= 4; i++) {
+                headers.push(`품목${i} 코드`, `품목${i} 수량`);
+            }
+            
+            const worksheet = XLSX.utils.aoa_to_sheet([
+                headers,
+                ['']  // 빈 예시 행
+            ]);
+            
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+            XLSX.writeFile(workbook, 'project_member_product_registration_template.xlsx');
+        }
+    }
+
+    // 권한 텍스트 변환 함수
+    function getAuthText(authStatus) {
+        switch(authStatus) {
+            case 'A': return '개발자';
+            case 'B': return '최고관리자';
+            case 'C': return '전체관리자';
+            case 'D': return 'SV';
+            case 'E': return '조사원';
+            default: return '알 수 없음';
+        }
+    }
+
+    // 권한별 스타일 클래스 함수
+    function getAuthClass(authStatus) {
+        switch(authStatus) {
+            case 'A':
+            case 'B': return 'auth-admin';
+            case 'C': return 'auth-company';
+            case 'D': return 'auth-sv';
+            case 'E': return 'auth-researcher';
+            default: return 'auth-unknown';
+        }
+    }
+
+    // 권한별 색상 함수
+    function getAuthColor(authStatus) {
+        switch(authStatus) {
+            case 'A':
+            case 'B': return '#ff4757';
+            case 'C': return '#3742fa';
+            case 'D': return '#ffa502';
+            case 'E': return '#27ae60';
+            default: return '#747d8c';
+        }
+    }
+
+    // 태그들을 조사원 이름 기준으로 가나다 순 정렬하는 함수
+    function sortTagsByName() {
+        const companyStand = document.getElementById('assignedMembers');
+        const tags = Array.from(companyStand.querySelectorAll('.tag.label'));
+        
+        // 태그들을 조사원 이름으로 정렬
+        tags.sort((a, b) => {
+            const nameA = a.getAttribute('data-name') || '';
+            const nameB = b.getAttribute('data-name') || '';
+            return nameA.localeCompare(nameB, 'ko', { sensitivity: 'base' });
+        });
+        
+        // 기존 태그들 제거
+        tags.forEach(tag => tag.remove());
+        
+        // 정렬된 순서로 다시 추가
+        tags.forEach(tag => companyStand.appendChild(tag));
+    }
+</script>
+</body>
+</html>

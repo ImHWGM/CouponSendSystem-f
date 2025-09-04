@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>한국 갤럽 발송 관리자 페이지</title>
+  
+  <!-- FOUC 방지 인라인 스타일 -->
+  <style>
+  html { visibility: hidden; opacity: 0; }
+  html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+  </style>
+
+  <!-- FOUC 방지 스크립트 -->
+  <script src="../js/fouc-prevention.js"></script>
+  
+  <!-- Theme Loader - 동적 CSS 로딩 -->
+  <script src="../js/theme-loader.js"></script>
+  <style>
+    /* 체크박스 셀도 다른 셀과 동일하게 */
+    #projTbl td:first-child,
+    #projTbl th:first-child {
+      text-align: center;
+    }
+  </style>
+</head>
+<body data-page="account-management">
+<div class="br-logo"><a href="javascript:void(0)">한국 <i>갤럽</i> 발송 관리자</a></div>
+<div id="brSideleft" class="br-sideleft sideleft-scrollbar"></div>
+<div id="brHeader" class="br-header"></div>
+
+<div class="br-mainpanel">
+  <div class="br-pageheader">
+    <nav class="breadcrumb pd-0 mg-0 tx-12">
+      <a class="breadcrumb-item" href="account.html">계정관리</a>
+    </nav>
+  </div>
+  <div class="br-pagetitle">
+    <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+         fill="none" stroke="#0866C6" stroke-width="1"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </svg>
+    <div>
+      <h4>계정관리</h4>
+      <p>등록된 계정 정보를 확인할 수 있으며 제공되는 엑셀 양식을 통해 한번에 사용자 데이터를 등록할 수 있습니다.</p>
+      <p class="mg-b-0">사원명을 선택하면 해당 계정을 수정할 수 있는 페이지로 이동합니다.</p>
+    </div>
+  </div>
+
+  <div class="br-pagebody">
+    <div class="br-section-wrapper">
+
+      <div id="searchWrap">
+        <div class="dataTables_filter pd-0">
+          <div id="slWrapper" class="parsley-select">
+            <select id="searchOptionSelectOnAccountBoard"
+                    class="form-control select2 select2-hidden-accessible">
+              <option value="전체">전체</option>
+              <option value="고객사명">고객사명</option>
+              <option value="사원명">사원명</option>
+              <option value="조사원ID">조사원ID</option>
+              <option value="권한">권한</option>
+            </select>
+          </div>
+          <label><input type="search" id="searchTxt"></label>
+          <a id="searchBtn" href="javascript:void(0)" class="btn btn-primary">검색</a>
+          
+          <!-- 페이지당 표시 개수 선택 -->
+          <div class="mg-l-10 d-inline-block">
+            <select id="perPageSelect" class="form-control select2" style="width: 120px;">
+              <option value="10">10개씩 보기</option>
+              <option value="20">20개씩 보기</option>
+              <option value="50">50개씩 보기</option>
+              <option value="100">100개씩 보기</option>
+              <option value="all">전체 보기</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button id="addNewAcc" onclick="go2page('./new_account')"
+                  class="btn btn-light bd-1 bd-gray-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" class="mg-r-2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+            <span>계정등록</span>
+          </button>
+          <button id="addNewAccBatch" onclick="go2page('./popup_acc_upload', 'popup')"
+                  class="btn btn-light bd-1 bd-gray-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" class="mg-r-2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>일괄등록</span>
+          </button>
+          
+          <!-- 일괄 삭제 버튼 추가 -->
+          <button id="bulkDeleteBtn" 
+                  class="btn btn-secondary bd-1" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" class="mg-r-2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <line x1="10" y1="11" x2="10" y2="17"></line>
+              <line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+            <span>선택 삭제 (<span id="selectedCount">0</span>)</span>
+          </button>
+
+          <div id="customerMgmtDropdown" class="dropdown" style="display:none;">
+            <a href="javascript:void(0)" class="tx-gray-800 d-inline-block dropdown-btn">
+              <div class="ht-45 pd-x-8 pd-r-12 bd bd-l-0 d-flex align-items-center justify-content-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+                <span>고객사관리</span>
+              </div>
+            </a>
+
+            <div class="dropdown-menu wd-300 pd-0">
+              <div class="d-flex align-items-center justify-content-between pd-y-10 pd-t-15 pd-x-20 bd-b bd-gray-200">
+                <label class="tx-11 tx-uppercase tx-bold tx-spacing-2 mg-b-0">고객사 리스트</label>
+                <a href="javascript:go2page('./popup_comp_upload', 'popup')" class="tx-11 tx-primary">+ 신규등록</a>
+              </div>
+              <div class="media-list" id="companyListContainer">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bd bd-gray-300 rounded table-responsive">
+        <table id="projTbl" class="table mg-b-0">
+          <thead>
+          <tr>
+            <th class="wd-5p">
+              <input type="checkbox" id="selectAllCheckbox">
+            </th>
+            <th>순번</th>
+            <th>고객사명</th>
+            <th>사원명</th>
+            <th>조사원ID</th>
+            <th>권한</th>
+            <th>최종로그인</th>
+          </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="pagination"
+           class="ht-80 d-flex align-items-center justify-content-center mg-t-20">
+        <ul id="pagination" class="pagination pagination-circle mg-b-0">
+          <!-- 페이지 동적 할당 -->
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="br-footer"></footer>
+</div>
+
+<script src="../js/compHtml.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/boardAdminAccount.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', async function () {
+        const role = await getUserRole();
+
+        const customerMgmtDropdown = document.getElementById('customerMgmtDropdown');
+        if (role === 'A' || role === 'B') {
+            customerMgmtDropdown.style.display = 'block';
+            loadCompanies();
+        }
+
+        const dropdownBtn = document.querySelector('#customerMgmtDropdown .dropdown-btn');
+        const dropdownMenu = document.querySelector('#customerMgmtDropdown .dropdown-menu');
+        if (dropdownBtn && dropdownMenu) {
+            dropdownBtn.addEventListener('click', function () {
+                dropdownMenu.style.display = (dropdownMenu.style.display === 'block')
+                    ? 'none'
+                    : 'block';
+            });
+        }
+
+        async function loadCompanies() {
+            try {
+                const response = await fetch('/api/company/admin/active', { method: 'GET' });
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    alert(errorData.message || '회사 목록을 불러오는데 실패하였습니다.');
+                    return;
+                }
+                const result = await response.json();
+                if (!result.companies || result.companies.length === 0) {
+                    document.getElementById('companyListContainer').innerHTML = `
+                    <p id="nullCompTxt" class="d-flex align-item-center justify-content-center mg-t-10">
+                      등록된 고객사가 없습니다.
+                    </p>`;
+                    return;
+                }
+                renderCompanyList(result.companies);
+            } catch (error) {
+                console.error('Error fetching companies:', error);
+                alert('회사 목록을 가져오는 중 오류가 발생했습니다.');
+            }
+        }
+
+        function renderCompanyList(companies) {
+            const container = document.getElementById('companyListContainer');
+            container.innerHTML = '';
+
+            companies.forEach(company => {
+                const { seq, companyName, corpCode } = company;
+
+                const listElem = document.createElement('a');
+                listElem.className = 'media-list-link read';
+                listElem.href = 'javascript:void(0)';
+                listElem.innerHTML = `
+                <div class="media pd-x-20 pd-y-15">
+                  <div class="media-body mg-l-0-force">
+                    <div class="d-flex align-items-center justify-content-between mg-b-0-force">
+                      <div class="d-flex align-items-center">
+                        <p class="tx-gray-800 d-inline-block comp-name">${companyName ?? '이름없음'}</p>
+                        <button class="tx-gray-500 bd-0 d-inline-block media-edit-btn"
+                                data-company-seq="${seq}"
+                                data-company-name="${companyName ?? ''}"
+                                data-corp-code="${corpCode ?? ''}">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                               viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14
+                                     a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15
+                                     l-4 1 1-4 9.5-9.5z"></path>
+                          </svg>
+                        </button>
+                      </div>
+                      <button class="tx-gray-500 bd-0 media-del-btn"
+                              data-company-seq="${seq}"
+                              data-company-name="${companyName}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="3 6 5 6 21 6"></polyline>
+                          <path d="M19 6v14a2 2 0 0 1-2 2H7
+                                   a2 2 0 0 1-2-2V6m3 0V4
+                                   a2 2 0 0 1 2-2h4
+                                   a2 2 0 0 1 2 2v2"></path>
+                          <line x1="10" y1="11" x2="10" y2="17"></line>
+                          <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                      </button>
+                    </div>
+                    <p class="tx-12 tx-gray-600 mg-b-0 mg-t-4 comp-code">${corpCode ?? ''}</p>
+                  </div>
+                </div>`;
+                container.appendChild(listElem);
+            });
+        }
+
+        // 이벤트 바인딩
+        const mediaListContainer = document.querySelector('#companyListContainer');
+        mediaListContainer.addEventListener('click', async (evt) => {
+            const delBtn = evt.target.closest('.media-del-btn');
+            const editBtn = evt.target.closest('.media-edit-btn');
+            const targetLink = evt.target.closest('.media-list-link');
+
+            if (delBtn && targetLink) {
+                const companySeq = delBtn.getAttribute('data-company-seq') || '';
+                const companyName = delBtn.getAttribute('data-company-name') || '';
+                if (!companySeq) {
+                    alert('회사의 Seq가 없습니다. (delete)');
+                    return;
+                }
+
+                if (!confirm(`${companyName}을(를) 고객사 그룹에서 삭제하시겠습니까?`)) {
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`/api/company/admin/delete?companySeq=${companySeq}`, {
+                        method: 'PUT'
+                    });
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        alert(errorData.message || '삭제 중 오류가 발생했습니다.');
+                        return;
+                    }
+                    const result = await response.json();
+                    alert(result.message || '회사 삭제가 완료되었습니다.');
+
+                    targetLink.remove();
+                    const remainingLinks = mediaListContainer.querySelectorAll('.media-list-link');
+                    if (remainingLinks.length === 0 && !document.querySelector('#nullCompTxt')) {
+                        let nullMsg = document.createElement('p');
+                        nullMsg.id = 'nullCompTxt';
+                        nullMsg.className = 'd-flex align-item-center justify-content-center mg-t-10';
+                        nullMsg.textContent = '등록된 고객사가 없습니다.';
+                        mediaListContainer.appendChild(nullMsg);
+                    }
+                } catch (err) {
+                    console.error('Error deleting company:', err);
+                    alert('회사 삭제 중 오류가 발생했습니다.');
+                }
+            }
+
+            if (editBtn && targetLink) {
+                const companySeq = editBtn.getAttribute('data-company-seq') || '';
+                const companyName = editBtn.getAttribute('data-company-name') || '';
+                const corpCode = editBtn.getAttribute('data-corp-code') || '';
+
+                if (!companySeq) {
+                    alert('회사의 Seq가 없습니다. (edit)');
+                    return;
+                }
+
+                go2page(`./popup_comp_`, 'popup', 'edit', 900, 600, {"seq":companySeq, "companyName":companyName, "corpCode":corpCode});
+            }
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+<!-- Required meta tags -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<title>한국 갤럽 :: 프로젝트 상품등록</title>
+
+  <!-- FOUC 방지 인라인 스타일 -->
+  <style>
+  html { visibility: hidden; opacity: 0; }
+  html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+  </style>
+
+  <!-- FOUC 방지 스크립트 -->
+  <script src="../js/fouc-prevention.js"></script>
+
+<!-- gallup CSS -->
+  <!-- Theme Loader - 동적 CSS 로딩 -->
+  <script src="../js/theme-loader.js"></script>
+</head>
+<body class="bg-white">
+    <div class="modal-content bd-0">
+        <div class="modal-body pd-25">
+            <h4 class="lh-4 mg-b-20 tx-inverse">상품 등록</h4>
+
+            <div class="row mg-t-10">
+                <label class="col-4 form-control-label d-flex align-items-center justify-content-end">상품 코드</label>
+                <div class="col-6">
+                  <div class="input-group">
+                    <input id="addedCode" type="text" class="form-control" placeholder="상품코드를 입력해주세요">
+                    <div class="input-group-append">
+                      <span class="input-group-text pd-x-20 cursor-p" onclick="prdAPIcomm()">추가</span>
+                    </div>
+                  </div>
+                </div>
+            </div>
+
+            <div class="bd-gray-300 rounded table-responsive mg-t-20">
+                <table id="goodsAddTbl" class="table mg-b-0"><tbody></tbody></table>
+            </div>
+
+        </div>
+        <div class="modal-footer justify-content-center align-items-center">
+            <button type="button" class="btn btn-primary pd-y-12 pd-x-25 tx-spacing-1" onclick="regGoods()">
+                <span>등록</span>
+            </button>
+        </div>
+        
+    </div>
+
+    <script>
+	    const codeInput = document.getElementById("addedCode");
+	    const tableBody = document.getElementById("goodsAddTbl").querySelector("tbody");
+	    let rowCount = 1;
+	    let currentSeqList = [];
+	
+	    function prdAPIcomm() {
+	    	const eventSeq = getUriParam();
+	    	let codeValue = codeInput.value.trim();
+	    	
+	    	if (codeValue) {
+	    		const existingRow = Array.from(tableBody.querySelectorAll("tr td:nth-child(3)")).find(td => td.textContent.trim() === codeValue);
+	            
+	    		if (existingRow) {
+	                alert("이미 추가한 상품 코드입니다.");
+	                return;
+	            }
+	            
+	    		fetch(`/api/product/chk/goodsid?eventSeq=${eventSeq}&resGoodsId=${codeValue}`, {
+	                method: 'GET',
+	                headers: {
+	                  'Content-Type': 'application/json'
+	                }
+	            })
+				.then(response => {
+					if (!response.ok) {
+						return response.json().then(data => {
+	                    throw new Error(data.msg || "Unknown error");
+						});
+	                }
+	                return response.json();
+				})
+				.then(data => {
+					if (data.sysMsgCode == 'product.0008') {
+						alert(data.msg);
+						return;
+					}
+					
+					noDataDel();
+					
+	                let addHTML = `<tr data-seq="${data.seq}"><td>${rowCount}</td><td>${data.resGoodsNm}</td><td>${codeValue}</td><td>${data.resTotalPrice}<td><a class="del-btn" href="javascript:void(0)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tx-inverse"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></a></td></tr>`;
+	                tableBody.insertAdjacentHTML("beforeend", addHTML);
+	                rowCount++;
+	                codeInput.value = "";
+	                
+	             	// 삭제 버튼에 이벤트 등록
+	                document.querySelectorAll(".del-btn").forEach((btn) => {
+	                    btn.onclick = delRow;
+	                });
+		            
+				})
+				.catch(error => {
+					console.error("Error:", error);
+				});
+	    	} else {
+	            alert ('상품 코드를 입력해주세요.');
+	        }
+        }
+
+        codeInput.addEventListener("keyup", function (evt) {
+            if (evt.key === "Enter") {
+                prdAPIcomm();
+            }
+        });
+
+        function delRow(evt) {
+            let targetRow = evt.target.closest("tr");
+            if (targetRow) {
+                targetRow.remove();
+                
+                const tableBody = document.querySelector("tbody");
+                const rows = tableBody ? tableBody.querySelectorAll("tr") : [];
+                
+                if (rows.length === 0) {
+                	resetRowNumbers();
+                    noDataRendering();
+                }
+            }
+        }
+
+        function resetRowNumbers() {
+            const goodsRows = document.querySelectorAll("#goodsAddTbl tbody tr");
+            rowCount = 1;
+            goodsRows.forEach((gRow) => {
+                let firstCell = gRow.querySelector("td:first-child");
+                if (firstCell) {
+                    firstCell.textContent = rowCount++;
+                }
+            });
+        }
+        
+        function regGoods() {
+            if (document.querySelector("#goodsAddTbl tbody tr")) {
+                const eventSeq = getUriParam();
+                const rows = tableBody.querySelectorAll("tr[data-seq]");
+                const productSeqList = Array.from(rows).map(row => row.getAttribute("data-seq"));
+                
+                currentSeqList = currentSeqList.map(String);
+                const isUnchanged = currentSeqList.length === productSeqList.length &&
+                    currentSeqList.every(seq => productSeqList.includes(seq));
+
+                if (isUnchanged) {
+                    alert("변경사항이 없습니다.");
+                    return false;
+                }
+
+                fetch(`/api/product/event/create`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        eventSeq: eventSeq,
+                        productSeqList: productSeqList
+                    })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(data => {
+                            throw new Error(data.msg || "Unknown error");
+                        });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    alert(data.msg);
+                    location.reload();
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                });
+            } else {
+                alert('등록할 상품이 없습니다.');
+                return false;
+            }
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', function () {
+        	const eventSeq = getUriParam();
+        	
+        	fetch(`/api/product/read/list?eventSeq=${eventSeq}`, {
+                method: 'GET',
+                headers: {
+                  'Content-Type': 'application/json'
+                }
+            })
+			.then(response => {
+				if (!response.ok) {
+					return response.json().then(data => {
+                    	throw new Error(data.msg || "Unknown error");
+					});
+                }
+                return response.json();
+			})
+			.then(data => {
+				currentSeqList = pageRendering(data.bridgeEventProductList);
+			})
+			.catch(error => {
+				console.error("Error:", error);
+                alert("데이터 조회 실패: " + error.message);
+			});
+        });
+        
+        function pageRendering(productList) {
+	        tableBody.innerHTML = '';
+	
+	        if (!productList || productList.length === 0) {
+	        	noDataRendering();
+	        } else {
+	            productList.forEach(product => {
+	                const codeValue = product.resGoodsId || "코드 없음";
+	                const productName = product.resGoodsNm || "상품명 없음";
+	                const productPrice = product.resTotalPrice !== null && product.resTotalPrice !== undefined
+	                    ? product.resTotalPrice.toLocaleString('ko-KR')
+	                    : "가격 없음";
+	                const productSeq = product.productSeq;
+	                
+	                currentSeqList.push(productSeq);
+	
+	                const addHTML = `
+	                	<tr data-seq="${productSeq}">
+	                        <td>${rowCount}</td>
+	                        <td>${productName}</td>
+	                        <td>${codeValue}</td>
+	                        <td>${productPrice}</td>
+	                        <td>
+	                            <a class="del-btn" href="javascript:void(0)">
+	                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tx-inverse">
+	                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+	                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+	                                </svg>
+	                            </a>
+	                        </td>
+	                    </tr>`;
+	                tableBody.insertAdjacentHTML("beforeend", addHTML);
+	                rowCount++;
+	            });
+	
+	            // 삭제 버튼에 이벤트 등록
+	            document.querySelectorAll(".del-btn").forEach(btn => {
+	                btn.onclick = delRow;
+	            });
+	        }
+	        
+	        return currentSeqList;
+	    }
+        
+        function noDataRendering() {
+        	const noDataHTML = `
+                <tr>
+                    <td colspan="5" style="text-align: center;">상품을 등록 해 주세요.</td>
+                </tr>`;
+            tableBody.insertAdjacentHTML("beforeend", noDataHTML);
+        }
+        
+        function noDataDel() {
+        	const noDataRow = tableBody.querySelector("tr td[colspan='5']");
+			
+            if (noDataRow) {
+                noDataRow.parentElement.remove();
+            }
+        }
+        
+        function getUriParam() {
+        	const urlParams = new URLSearchParams(window.location.search);
+        	const eventSeq = urlParams.get('eventSeq');
+        	
+        	return eventSeq;
+        }
+    </script>
+</body>
+</html>

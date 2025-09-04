@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+<!-- Required meta tags -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<title>한국 갤럽 :: 조사원 일괄등록</title>
+
+  <!-- FOUC 방지 인라인 스타일 -->
+  <style>
+  html { visibility: hidden; opacity: 0; }
+  html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+  </style>
+
+  <!-- FOUC 방지 스크립트 -->
+  <script src="../js/fouc-prevention.js"></script>
+
+<!-- gallup CSS -->
+  <!-- Theme Loader - 동적 CSS 로딩 -->
+  <script src="../js/theme-loader.js"></script>
+</head>
+<body class="bg-white">
+    <div class="modal-content bd-0">
+        <div class="modal-body pd-25">
+            <h4 class="lh-4 mg-b-20 tx-inverse" id="productEventTitle">{고객사명} {프로젝트명} 상품 등록</h4>
+            <p class="br-section-text mg-b-5">등록중인 상품</p>
+            <div class="bootstrap-tagsinput" id="goodsReg">
+                <span class="tag label" data-gc="gc00001"><span>정우네 금액 할인권</span><a href="javascript:void(0)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></a></span>
+            </div>
+
+            <div class="row mg-t-10">
+                <label class="col-4 form-control-label d-flex align-items-center justify-content-end mg-b-0"><h5 class="mg-b-0">빠른 등록 ></h5></label>
+                <div class="col-6">
+                  <div class="input-group">
+                    <input id="addedCode" type="text" class="form-control" placeholder="상품코드를 입력해주세요" onkeyup="handleKeyUp(event, this)">
+                    <div class="input-group-append">
+                      <span class="input-group-text pd-x-20 cursor-p" onclick="fastRegist(this)">등록</span>
+                    </div>
+                  </div>
+                </div>
+            </div>
+
+            <p class="br-section-text mg-t-10 mg-b-0">전시된 상품</p>
+            <div class="bd-gray-300 rounded table-responsive mg-t-20" id="goodsAddTblWrap">
+                <table id="goodsAddTbl" class="table mg-b-0">
+                    <tbody id="prdtListBody">
+                        <tr data-idx="10" data-gn="컴포즈 카페모카" data-gc="gc00010" data-w="3,500">
+                            <td>10</td>
+                            <td>컴포즈 카페모카</td>
+                            <td>gc00010</td>
+                            <td>3,500</td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr data-idx="9" data-gn="컴포즈 카라멜마끼아또" data-gc="gc00009" data-w="3,00">
+                            <td>9</td>
+                            <td>컴포즈 카라멜마끼아또</td>
+                            <td>gc00009</td>
+                            <td>3,300</td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr data-idx="8" data-gn="컴포즈 카페라떼" data-gc="gc00008" data-w="2,900">
+                            <td>8</td>
+                            <td>컴포즈 카페라떼</td>
+                            <td>gc00008</td>
+                            <td>2,900</td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr data-idx="7" data-gn="컴포즈 카푸치노" data-gc="gc00007" data-w="2,900">
+                            <td>7</td>
+                            <td>컴포즈 카푸치노</td>
+                            <td>gc00007</td>
+                            <td>2,900</td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr data-idx="6" data-gn="컴포즈 아메리카노" data-gc="gc00006" data-w="1,500">
+                            <td>6</td>
+                            <td>컴포즈 아메리카노</td>
+                            <td>gc00006</td>
+                            <td>1,500</td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr data-idx="5" data-gn="수서역-부산역 도보 할인권" data-gc="gc00005" data-w="10,000">
+                            <td>5</td>
+                            <td>수서역-부산역 도보 할인권</td>
+                            <td>gc00005</td>
+                            <td>10,000</td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr data-idx="4" data-gn="H비즈니스 제설 체험권" data-gc="gc00004" data-w="100,000">
+                            <td>4</td>
+                            <td>H비즈니스 제설 체험권</td>
+                            <td>gc00004</td>
+                            <td>100,000</td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr data-idx="3" data-gn="정관장 더치 커피 상품권" data-gc="gc00003" data-w="1,000,000">
+                            <td>3</td>
+                            <td>정관장 더치 커피 상품권</td>
+                            <td>gc00003</td>
+                            <td>1,000,000</td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr data-idx="2" data-gn="H비즈니스 행복 식권" data-gc="gc00002" data-w="200,000,000">
+                            <td>2</td>
+                            <td>H비즈니스 행복 식권</td>
+                            <td>gc00002</td>
+                            <td>200,000,000</td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr class="displayed" data-idx="1" data-gn="정우네 금액 할인권" data-gc="gc00001" data-w="500">
+                            <td>1</td>
+                            <td>정우네 금액 할인권</td>
+                            <td>gc00001</td>
+                            <td>500</td>
+                            <td><input type="checkbox" checked></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div class="modal-footer justify-content-center align-items-center">
+            <button type="button" class="btn btn-primary pd-y-12 pd-x-25 tx-spacing-1" id="saveButton">
+                <span>저장</span>
+            </button>
+        </div>
+        
+    </div>
+
+    <script>
+	    document.addEventListener('DOMContentLoaded', () => {
+	        // 프로젝트 상품 등록 페이지 데이터 전송
+	        const urlParams = new URLSearchParams(window.location.search);
+	        const eventSeq = urlParams.get('eventSeq');
+	
+	        fetch(`/api/admin/data/popup_prj_reg_goods?seq=${encodeURIComponent(eventSeq)}`, {
+	            method: 'GET',
+	            headers: {
+	                'Content-Type': 'application/json',
+	            },
+	        })
+	            .then((response) => {
+	                if (!response.ok) {
+	                    return response.json().then((data) => {
+	                        throw new Error(data.msg || 'Unknown error');
+	                    });
+	                }
+	                return response.json();
+	            })
+	            .then((data) => {
+	                // 제목 수정
+	                const eventTitle = document.getElementById('productEventTitle');
+	                if (eventTitle && data.companyName && data.eventName) {
+	                    eventTitle.textContent = `${data.companyName} ${data.eventName} 상품 등록`;
+	                }
+	
+	                // 조사원 전체 리스트 렌더링
+	                const prdtListBody = document.getElementById('prdtListBody');
+	                const goodsStand = document.getElementById('goodsReg');
+	                
+	                if (prdtListBody && data.prdtList) {
+	                    prdtListBody.innerHTML = '';
+	                    goodsStand.innerHTML = '';
+	                    
+	                    const headerRow = document.createElement('tr');
+	                    headerRow.innerHTML = `
+	                        <th>번호</th>
+	                        <th>상품명</th>
+	                        <th>상품코드</th>
+	                        <th>가격</th>
+	                        <th>등록여부</th>
+	                    `;
+	                    prdtListBody.appendChild(headerRow);
+	
+	                    data.prdtList.forEach((product, index) => {
+	                        const row = document.createElement('tr');
+	                        const seq = data.prdtList.length - index;
+	
+	                        row.dataset.idx = seq;
+	                        row.dataset.productSeq = product.seq;
+	                        row.dataset.resGoodsNm = product.resGoodsNm || '';
+	                        row.dataset.resGoodsId = product.resGoodsId || '';
+	                        row.dataset.resTotalPrice = product.resTotalPrice || '';
+	                        row.dataset.status = product.status;
+	
+	                        row.innerHTML = `
+	                            <td>${seq}</td>
+	                            <td>${product.resGoodsNm}</td>
+	                            <td>${product.resGoodsId}</td>
+	                            <td>${product.resTotalPrice}</td>
+	                            <td>
+	                                <input type="checkbox" ${product.status === 'C' ? 'checked' : ''}>
+	                            </td>
+	                        `;
+	
+	                        prdtListBody.appendChild(row);
+	
+	                        // 이미 등록된 조사원 랜더링
+	                        if (product.status === 'C') {
+	                            const newSpan = document.createElement('span');
+	                            newSpan.classList.add('tag', 'label');
+	                            newSpan.setAttribute('data-uc', product.resGoodsId);
+	
+	                            const innerSpan = document.createElement('span');
+	                            innerSpan.textContent = product.resGoodsNm;
+	
+	                            const aEl = document.createElement('a');
+	                            aEl.href = 'javascript:void(0)';
+	                            aEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+	
+	                            newSpan.appendChild(innerSpan);
+	                            newSpan.appendChild(aEl);
+	                            goodsStand.appendChild(newSpan);
+	
+	                            row.classList.add('displayed');
+	
+	                            aEl.addEventListener('click', function () {
+	                                removeTag(newSpan, row);
+	                            });
+	                        }
+	                    });
+	
+	                    addCheckboxListeners(eventSeq);
+	                }
+	            })
+	            .catch((error) => {
+	                console.error('Error:', error);
+	                alert(error.message);
+	            });
+	    });
+	
+	    function addCheckboxListeners(eventSeq) {
+	        document
+	            .querySelectorAll('#prdtListBody tr td input[type="checkbox"]')
+	            .forEach((chkbox) => {
+	                chkbox.addEventListener('change', function () {
+	                    const prTr = chkbox.closest('tr');
+	                    const selGcode = prTr.dataset.resGoodsId;
+	                    const selGname = prTr.dataset.resGoodsNm;
+	                    const currentStatus = prTr.dataset.status;
+	
+	                    let newStatus = '';
+	                    let addTagFlag = false;
+	
+	                    if (chkbox.checked) {
+	                    	addTagFlag = true;
+	                    	
+	                        if (currentStatus === 'U') {
+	                            // 신규 등록
+	                            newStatus = 'UC';
+	                        } else if (currentStatus === 'CU') {
+	                            // 상태 복원
+	                            newStatus = 'C';
+	                        }
+	                    } else {
+	                        if (currentStatus === 'C') {
+	                            // 표기삭제
+	                            newStatus = 'CU';
+	                        } else if (currentStatus === 'UC') {
+	                        	// 상태 복원
+	                            newStatus = 'U';
+	                        }
+	                    }
+	
+	                    prTr.dataset.status = newStatus;
+	
+	                    if (addTagFlag) {
+	                        addTag(selGcode, selGname);
+	                        prTr.classList.add('displayed');
+	                    } else {
+	                        removeTagGc(selGcode);
+	                        prTr.classList.remove('displayed');
+	                    }
+	                });
+	            });
+	        
+	        document.getElementById('saveButton').addEventListener('click', function () {
+	        	if (getCheckedCount("prdtListBody") > 4) {
+	                alert('상품은 최대 4개까지 등록이 가능합니다.');
+	                return;
+	            }
+	        	
+	            regProducts(eventSeq);
+	        });
+	    }
+	    
+	    function addTag(code, name) {
+	        const goodsStand = document.getElementById('goodsReg');
+	        const newSpan = document.createElement('span');
+	        newSpan.classList.add('tag', 'label');
+	        newSpan.setAttribute('data-uc', code);
+	
+	        const innerSpan = document.createElement('span');
+	        innerSpan.textContent = name;
+	
+	        const aEl = document.createElement('a');
+	        aEl.href = 'javascript:void(0)';
+	        aEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+	
+	        newSpan.appendChild(innerSpan);
+	        newSpan.appendChild(aEl);
+	        goodsStand.appendChild(newSpan);
+	
+	        aEl.addEventListener('click', function () {
+	            removeTag(newSpan, null);
+	        });
+	    }
+	
+	    function removeTagGc(dt) {
+	        const goodsStand = document.getElementById('goodsReg');
+	        const makedSpan = goodsStand.querySelector(`span[data-uc="${dt}"]`);
+	
+	        if (makedSpan) {
+	            makedSpan.remove();
+	        }
+	
+	        const addedTr = document.querySelector(`#prdtListBody tr[data-res-goods-id="${dt}"]`);
+	        if (addedTr) {
+	            addedTr.classList.remove('displayed');
+	            addedTr.querySelector('td input[type="checkbox"]').checked = false;
+	        }
+	    }
+	
+	    function removeTag(sp, tr) {
+	        let dataUc;
+	        let relatedTr;
+	
+	        if (sp) {
+	            dataUc = sp.getAttribute('data-uc');
+	            relatedTr = document.querySelector(`#prdtListBody tr[data-res-goods-id="${dataUc}"]`);
+	        }
+	
+	        if (tr) {
+	            relatedTr = tr;
+	        }
+	
+	        if (relatedTr) {
+	            const checkbox = relatedTr.querySelector('td input[type="checkbox"]');
+	            
+	            if (checkbox) {
+	                checkbox.checked = false;
+	                checkbox.dispatchEvent(new Event('change'));
+	            }
+	        }
+	
+	        if (sp) {
+	            sp.remove();
+	        }
+	    }
+	    
+	    function rollbackAddCheckboxListeners(prTr, chkbox) {
+	        const originalStatus = prTr.dataset.status === 'UC' ? 'U' : 'CU';
+
+	        chkbox.checked = false;
+	        prTr.classList.remove('displayed');
+	        prTr.dataset.status = originalStatus;
+
+	        removeTagGc(prTr.dataset.resGoodsId);
+	    }
+	
+	    function fastRegist(gCodeElement) {
+	        let instVal = gCodeElement.closest('.input-group').querySelector('#addedCode').value;
+	        let targetRow = document.querySelector(`#goodsAddTbl tbody tr[data-res-goods-id="${instVal}"]`);
+
+	        if (targetRow) {
+	            let chkboxEl = targetRow.querySelector('td input[type="checkbox"]');
+	            const currentStatus = targetRow.dataset.status;
+	            let newStatus = '';
+
+	            if (!chkboxEl.checked) {
+	                if (currentStatus === 'U') {
+	                	// 신규 등록
+	                    newStatus = 'UC';
+	                } else if (currentStatus === 'CU') {
+	                	// 상태 복원
+	                    newStatus = 'C';
+	                }
+
+	                chkboxEl.checked = true;
+	                targetRow.classList.add('displayed');
+	                targetRow.dataset.status = newStatus;
+
+	                let newSpan = document.createElement('span');
+	                newSpan.classList.add('tag', 'label');
+	                newSpan.setAttribute('data-uc', instVal);
+
+	                let innerSpan = document.createElement('span');
+	                innerSpan.textContent = targetRow.querySelector('td:nth-child(2)').textContent;
+
+	                let aEl = document.createElement('a');
+	                aEl.href = 'javascript:void(0)';
+	                aEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+	                newSpan.appendChild(innerSpan);
+	                newSpan.appendChild(aEl);
+	                document.getElementById('goodsReg').appendChild(newSpan);
+
+	                aEl.addEventListener('click', function () {
+	                    removeTag(newSpan, targetRow);
+	                });
+
+	                gCodeElement.closest('.input-group').querySelector('#addedCode').value = '';
+
+	            } else {
+	                alert('이미 등록된 상품입니다.');
+	            }
+	        } else {
+	            alert('해당 상품코드는 존재하지 않습니다.');
+	        }
+	    }
+
+	    function rollbackFastRegist(targetRow, newSpan) {
+	        let chkboxEl = targetRow.querySelector('td input[type="checkbox"]');
+	        const originalStatus = targetRow.dataset.status === 'UC' ? 'U' : 'CU';
+
+	        chkboxEl.checked = false;
+	        targetRow.classList.remove('displayed');
+	        targetRow.dataset.status = originalStatus;
+
+	        if (newSpan && newSpan.parentNode) {
+	            newSpan.parentNode.removeChild(newSpan);
+	        }
+	    }
+	
+		function handleKeyUp(evt, el) {
+		    if (evt.key === 'Enter') {
+		        fastRegist(el);
+		    }
+		}
+		
+		function regProducts(eventSeq) {
+		    let productStatusList = [];
+	
+		    const rows = document.querySelectorAll("#prdtListBody tr");
+		    rows.forEach((row) => {
+		        const status = row.getAttribute("data-status");
+		        if (status === "CU" || status === "UC") {
+		            const productSeq = row.getAttribute("data-product-seq");
+		            if (productSeq) {
+		                productStatusList.push({
+		                    productSeq: productSeq,
+		                    status: status,
+		                });
+		            }
+		        }
+		    });
+			
+			if (productStatusList.length === 0) {
+		        alert('변경된 상태가 없습니다.');
+		        return;
+		    }
+	
+		    fetch('/api/bridevtprodt/create', {
+		        method: 'POST',
+		        headers: {
+		            'Content-Type': 'application/json',
+		        },
+		        body: JSON.stringify({
+		            eventSeq: eventSeq,
+		            productList: productStatusList,
+		        }),
+		    })
+		        .then((response) => {
+		            if (!response.ok) {
+		                return response.json().then((data) => {
+		                    throw new Error(data.msg || 'Unknown error');
+		                });
+		            }
+		            return response.json();
+		        })
+		        .then((data) => {
+		        	alert(data.msg);
+		        	if (window.opener) {
+		                window.opener.location.reload();
+		            }
+		            window.close();
+		        })
+		        .catch((error) => {
+		            console.error('Error:', error);
+		            alert(error.message);
+		        });
+		}
+		
+		function getCheckedCount(tableId) {
+		    const table = document.getElementById(tableId);
+		    return table ? table.querySelectorAll('input[type="checkbox"]:checked').length : 0;
+		}
+    </script>
+</body>
+</html>

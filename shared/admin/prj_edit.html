@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+<!-- Required meta tags -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<title>한국 갤럽 발송 관리자 페이지</title>
+
+  <!-- FOUC 방지 인라인 스타일 -->
+  <style>
+  html { visibility: hidden; opacity: 0; }
+  html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+  </style>
+
+  <!-- FOUC 방지 스크립트 -->
+  <script src="../js/fouc-prevention.js"></script>
+
+<!-- gallup CSS -->
+  <!-- Theme Loader - 동적 CSS 로딩 -->
+  <script src="../js/theme-loader.js"></script>
+</head>
+<body>
+    <!-- 로고 -->
+    <div class="br-logo"><a href="javascript:void(0)">한국 <i>갤럽</i> 발송 관리자</a></div>
+
+    <!-- 네비 -->
+    <div id="brSideleft" class="br-sideleft sideleft-scrollbar"></div>
+
+    <!-- 헤더 -->
+    <div id="brHeader" class="br-header"></div>
+
+    <!-- 메인 -->
+    <div class="br-mainpanel">
+
+        <div class="br-pageheader">
+          <nav class="breadcrumb pd-0 mg-0 tx-12">
+            <a class="breadcrumb-item" href="./board.html">발송관리</a>
+            <a id="prjDetailLink" class="breadcrumb-item" href="#">프로젝트 상세</a>
+            <span class="breadcrumb-item active">프로젝트 편집</span>
+            <!--
+            <a class="breadcrumb-item" href="#">Tables</a>
+            <span class="breadcrumb-item active">Basic Table</span>
+             -->
+          </nav>
+        </div>
+        <div class="br-pagetitle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#0866C6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            <div>
+              <h4>프로젝트 편집</h4>
+              <p class="mg-b-0">생성된 프로젝트 정보를 편집할 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="br-pagebody">
+            <div class="br-section-wrapper">
+
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label col-lg-2 mg-0 mg-lg-l-0 mg-l-10 pd-l-0">프로젝트명</label>
+                <input id="newPrjName" type="text" name="" class="form-control col-lg-6 mg-x-10 mg-t-10 mg-lg-t-0" value="임직원 참여 이벤트 상품권 배정">
+              </div>
+
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label mg-0 mg-lg-l-0 mg-l-10 col-lg-2 pd-l-0">프로젝트 기간</label>
+                <input id="newPrjDateA" type="datetime-local" name="" class="form-control col-lg-3 mg-x-10 mg-t-10 mg-lg-t-0" value="2024-11-01T00:00">
+                <span class="mg-x-2-force">~</span>
+                <input id="newPrjDateB" type="datetime-local" name="" class="form-control col-lg-3 mg-x-10 mg-t-10 mg-lg-t-0" value="2024-11-21T23:59">
+              </div>
+              
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label col-lg-2 mg-0 mg-lg-l-0 mg-l-10 pd-l-0">MMS제목</label>
+                <input id="newPrjTitle" type="text" name="" class="form-control col-lg-6 mg-x-10 mg-t-10 mg-lg-t-0">
+              </div>
+              
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label col-lg-2 mg-0 mg-lg-l-0 mg-l-10 pd-l-0">전송메시지</label>
+                <input id="newPrjMessage" type="text" name="" class="form-control col-lg-6 mg-x-10 mg-t-10 mg-lg-t-0">
+              </div>
+
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label mg-0 mg-lg-l-0 mg-l-10 col-lg-2 pd-l-0">개인정보 수집문구</label>
+                <label class="rdiobox d-inline-block mg-x-10 mg-t-10 mg-lg-t-0 mg-b-0">
+                  <input id="newPrjConsentY" name="consent-collect" type="radio" checked>
+                  <span>사용</span>
+                </label>
+                <label class="rdiobox d-inline-block mg-xs-l-20 mg-t-10 mg-lg-t-0 mg-b-0">
+                  <input id="newPrjConsentN" name="consent-collect" type="radio">
+                  <span>미사용</span>
+                </label>
+              </div>
+
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label col-lg-2 mg-0 mg-lg-l-0 mg-l-10 pd-l-0"></label>
+                <textarea id="newPrjConsentTxt" rows="3" class="form-control col-lg-6 mg-x-10 mg-t-10 mg-lg-t-0" placeholder="">공개하지 아니한 회의내용의 공표에 관하여는 법률이 정하는 바에 의한다. 모든 국민은 거주·이전의 자유를 가진다. 대법원과 각급법원의 조직은 법률로 정한다. 국방상 또는 국민경제상 긴절한 필요로 인하여 법률이 정하는 경우를 제외하고는, 사영기업을 국유 또는 공유로 이전하거나 그 경영을 통제 또는 관리할 수 없다.</textarea>
+              </div>
+
+              <!-- 총 배정 정보 -->
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label col-lg-2 mg-0 mg-lg-l-0 mg-l-10 pd-l-0">총 배정수량</label>
+                <input id="totalPrjQuantity" type="text" name="" class="form-control col-lg-3 mg-x-10 mg-t-10 mg-lg-t-0" readonly>
+                <span class="mg-l-10 text-info">※ 품목별 수량의 합계입니다.</span>
+              </div>
+              
+              <div class="form-group row d-flex align-items-center">
+                <label class="form-control-label col-lg-2 mg-0 mg-lg-l-0 mg-l-10 pd-l-0">총 배정금액</label>
+                <input id="totalPrjAmount" type="text" name="" class="form-control col-lg-3 mg-x-10 mg-t-10 mg-lg-t-0" readonly>
+                <span class="mg-l-10 text-info">※ 품목별 금액의 합계입니다.</span>
+              </div>
+
+              <!-- 품목별 배정 정보 -->
+              <div id="productAllocationSection" class="mg-t-30">
+                <h6 class="mg-b-20">품목별 배정 설정</h6>
+                <div id="productAllocationList">
+                  <!-- 동적으로 생성될 품목별 배정 설정 -->
+                </div>
+              </div>
+
+
+              <div class="row align-items-center justify-content-center mg-t-60">
+                <button id="saveButton" class="btn btn-primary btn-block tx-size-xs col-2">저장</button>
+              </div>
+
+            </div>
+        </div>
+
+        <!-- 푸터 -->
+        <footer class="br-footer"></footer>
+
+    </div>
+    <script src="../js/compHtml.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/prjDetail.js"></script>
+    <script>
+      document.querySelectorAll('input[name="consent-collect"]').forEach(rdo => {
+        rdo.addEventListener('click', evt => {
+          let val = rdo.nextElementSibling.textContent.trim();
+          if(val==='미사용'){
+            document.querySelector('#newPrjConsentTxt').classList.add('d-none');
+          } else if (val === '사용') {
+            document.querySelector('#newPrjConsentTxt').classList.remove('d-none');
+          }
+        });
+      });
+      
+    </script>
+
+</body>
+</html>

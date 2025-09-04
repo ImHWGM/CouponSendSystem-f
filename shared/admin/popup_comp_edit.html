@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>한국 갤럽 :: 고객사 정보 수정</title>
+    
+    <!-- FOUC 방지 인라인 스타일 -->
+    <style>
+    html { visibility: hidden; opacity: 0; }
+    html.theme-ready { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+    </style>
+
+    <!-- FOUC 방지 스크립트 -->
+    <script src="../js/fouc-prevention.js"></script>
+    
+  <!-- Theme Loader - 동적 CSS 로딩 -->
+  <script src="../js/theme-loader.js"></script>
+</head>
+<body>
+<div class="modal-content">
+    <div class="modal-body pd-25">
+        <h4 class="lh-4 mg-b-20 tx-inverse">고객사 정보 수정</h4>
+
+        <div class="row">
+            <label class="col-4 form-control-label d-flex align-items-center justify-content-end">고객사명:</label>
+            <div class="col-8">
+                <input type="text" id="companyNameInput" class="form-control" value="" />
+            </div>
+        </div>
+
+        <div class="row mg-t-10">
+            <label class="col-4 form-control-label d-flex align-items-center justify-content-end">고객사 코드:</label>
+            <div class="col-8">
+                <input type="text" id="corpCodeInput" class="form-control" value="" />
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer justify-content-center align-items-center">
+        <button
+          type="button"
+          id="updateBtn"
+          class="btn btn-primary pd-y-12 pd-x-25 tx-spacing-1"
+        >
+            <span>수정</span>
+        </button>
+    </div>
+</div>
+
+<script>
+    function getQueryParam(paramName) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(paramName) || '';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const companySeq = getQueryParam('seq');
+        const companyName = getQueryParam('companyName');
+        const corpCode = getQueryParam('corpCode');
+
+        document.getElementById('companyNameInput').value = companyName;
+        document.getElementById('corpCodeInput').value = corpCode;
+
+        const updateBtn = document.getElementById('updateBtn');
+        updateBtn.addEventListener('click', async function () {
+            try {
+                const newCompanyName = document.getElementById('companyNameInput').value.trim();
+                const newCorpCode = document.getElementById('corpCodeInput').value.trim();
+
+                const res = await fetch('/api/company/admin/update', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        seq: parseInt(companySeq, 10),
+                        companyName: newCompanyName,
+                        corpCode: newCorpCode,
+                    }),
+                });
+                if (!res.ok) {
+                    throw new Error('회사 정보 수정 중 오류가 발생했습니다.');
+                }
+                const result = await res.json();
+
+                if (result.message) {
+                    alert(result.message);
+                } else {
+                    alert('수정이 완료되었습니다.');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('수정 작업 중 오류가 발생했습니다: ' + err.message);
+            }
+        });
+    });
+</script>
+</body>
+</html>

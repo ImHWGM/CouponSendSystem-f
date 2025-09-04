@@ -1,0 +1,51 @@
+/*
+ * Gallup Research & Strategy 커스텀 테마
+ * 회사별 특화 스타일링
+ */
+
+/* 회사 브랜드 컬러 */
+:root {
+    --gallup-primary: #0866C6;
+    --gallup-secondary: #141d28;
+    --gallup-accent: #009ff4;
+}
+
+/* 로고 스타일 커스터마이징 */
+.br-logo a {
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.br-logo a i {
+    font-style: normal;
+    color: var(--gallup-accent);
+}
+
+/* 헤더 브랜딩 */
+.br-header {
+    background-color: var(--gallup-primary) !important;
+}
+
+/* 사이드바 브랜딩 */
+.br-sideleft {
+    background-color: var(--gallup-secondary) !important;
+}
+
+/* 버튼 및 액센트 색상 */
+.btn-primary {
+    background-color: var(--gallup-primary);
+    border-color: var(--gallup-primary);
+}
+
+.btn-primary:hover {
+    background-color: #0654a3;
+    border-color: #0654a3;
+}
+
+/* 링크 색상 */
+a.breadcrumb-item,
+.project-name {
+    color: var(--gallup-accent) !important;
+}
+
+/* 추가 갤럽 특화 스타일들이 여기에... */
